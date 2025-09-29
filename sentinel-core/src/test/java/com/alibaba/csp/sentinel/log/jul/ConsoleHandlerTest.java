@@ -15,7 +15,7 @@
  */
 package com.alibaba.csp.sentinel.log.jul;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -26,7 +26,7 @@ import java.util.logging.LogRecord;
 import com.alibaba.csp.sentinel.log.jul.ConsoleHandler;
 import com.alibaba.csp.sentinel.log.jul.CspFormatter;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link ConsoleHandler}.

@@ -7,11 +7,11 @@ import com.alibaba.csp.sentinel.context.NullContext;
 import com.alibaba.csp.sentinel.node.Node;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -120,13 +120,13 @@ public class CtEntryTest {
         assertSame(node, entry.getLastNode());
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();

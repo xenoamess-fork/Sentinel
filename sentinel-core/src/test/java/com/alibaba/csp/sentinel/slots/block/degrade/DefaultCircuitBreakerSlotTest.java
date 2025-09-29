@@ -26,9 +26,9 @@ import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.slots.block.degrade.circuitbreaker.CircuitBreakerStrategy;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;
 
@@ -37,7 +37,7 @@ import static org.mockito.Mockito.mock;
  */
 public class DefaultCircuitBreakerSlotTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         List<DegradeRule> rules = new ArrayList<DegradeRule>();
         DegradeRule rule = new DegradeRule(DefaultCircuitBreakerRuleManager.DEFAULT_KEY)
@@ -51,7 +51,7 @@ public class DefaultCircuitBreakerSlotTest {
         DefaultCircuitBreakerRuleManager.loadRules(rules);
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         DefaultCircuitBreakerRuleManager.loadRules(new ArrayList<DegradeRule>());
     }

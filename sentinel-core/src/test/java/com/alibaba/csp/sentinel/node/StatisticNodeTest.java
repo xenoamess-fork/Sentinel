@@ -17,8 +17,8 @@ package com.alibaba.csp.sentinel.node;
 
 import com.alibaba.csp.sentinel.config.SentinelConfig;
 import com.alibaba.csp.sentinel.util.TimeUtil;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -35,8 +35,8 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test cases for {@link StatisticNode}.
@@ -231,7 +231,7 @@ public class StatisticNodeTest {
 
         log("LongAdder totalCost : " + StatisticLongAdderTask.totalCost() + "ms");
         log("AtomicInteger totalCost : " + StatisticAtomicIntegerTask.totalCost() + "ms");
-        Assert.assertEquals(statisticNode.curThreadNum(), atomicInteger.get());
+        Assertions.assertEquals(statisticNode.curThreadNum(), atomicInteger.get());
 
 
     }

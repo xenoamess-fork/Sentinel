@@ -19,11 +19,11 @@ import com.alibaba.csp.sentinel.EntryType;
 import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Eric Zhao
@@ -60,12 +60,12 @@ public class ParameterMetricStorageTest {
         assertSame(metric, ParameterMetricStorage.getParamMetric(resourceWrapper));
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ParameterMetricStorage.getMetricsMap().clear();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ParameterMetricStorage.getMetricsMap().clear();
     }

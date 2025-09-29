@@ -15,8 +15,8 @@
  */
 package com.alibaba.csp.sentinel.trust.auth.condition.matcher;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author lwj
@@ -27,7 +27,7 @@ public class PortMatcherTest {
     @Test
     public void testMatch() {
         PortMatcher portMatcher = new PortMatcher(2555);
-        Assert.assertTrue(portMatcher.match(2555));
-        Assert.assertFalse(portMatcher.match(2556));
+        Assertions.assertTrue(portMatcher.match(2555));
+        Assertions.assertFalse(portMatcher.match(2556));
     }
 }

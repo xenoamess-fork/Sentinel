@@ -26,10 +26,10 @@ import com.ecwid.consul.v1.ConsulClient;
 import com.ecwid.consul.v1.Response;
 import com.pszymczyk.consul.ConsulProcess;
 import com.pszymczyk.consul.ConsulStarterBuilder;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +51,7 @@ public class ConsulDataSourceTest {
 
     private List<FlowRule> rules;
 
-    @Before
+    @BeforeEach
     public void init() {
         this.consul = ConsulStarterBuilder.consulStarter()
             .build()
@@ -71,7 +71,7 @@ public class ConsulDataSourceTest {
         FlowRuleManager.register2Property(consulDataSource.getProperty());
     }
 
-    @After
+    @AfterEach
     public void clean() throws Exception {
         if (consulDataSource != null) {
             consulDataSource.close();
@@ -85,7 +85,7 @@ public class ConsulDataSourceTest {
     @Test
     public void testConsulDataSourceWhenInit() {
         List<FlowRule> rules = FlowRuleManager.getRules();
-        Assert.assertEquals(this.rules, rules);
+        Assertions.assertEquals(this.rules, rules);
     }
 
     @Test
@@ -94,7 +94,7 @@ public class ConsulDataSourceTest {
         client.setKVValue(ruleKey, JSON.toJSONString(rules));
         TimeUnit.SECONDS.sleep(waitTimeoutInSecond);
         List<FlowRule> rules = FlowRuleManager.getRules();
-        Assert.assertEquals(this.rules, rules);
+        Assertions.assertEquals(this.rules, rules);
     }
 
     private Converter<String, List<FlowRule>> buildFlowConfigParser() {
@@ -103,7 +103,7 @@ public class ConsulDataSourceTest {
 
     private void initConsulRuleData(String flowRulesJson) {
         Response<Boolean> response = client.setKVValue(ruleKey, flowRulesJson);
-        Assert.assertEquals(Boolean.TRUE, response.getValue());
+        Assertions.assertEquals(Boolean.TRUE, response.getValue());
     }
 
 }

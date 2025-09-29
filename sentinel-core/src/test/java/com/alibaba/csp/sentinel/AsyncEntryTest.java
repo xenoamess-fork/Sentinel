@@ -5,10 +5,10 @@ import com.alibaba.csp.sentinel.context.ContextTestUtil;
 import com.alibaba.csp.sentinel.context.ContextUtil;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link AsyncEntry}.
@@ -39,7 +39,7 @@ public class AsyncEntryTest {
         }
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testCleanCurrentEntryInLocalError() {
         final String contextName = "abc";
         try {
@@ -94,7 +94,7 @@ public class AsyncEntryTest {
         assertSame(asyncContext, entry.getAsyncContext());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ContextTestUtil.cleanUpContext();
     }

@@ -15,8 +15,8 @@
  */
 package com.alibaba.csp.sentinel.util;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -58,20 +58,20 @@ public class ConfigUtilTest {
 
             //Load from absolutePath
             Properties properties = ConfigUtil.loadProperties(file.getAbsolutePath());
-            Assert.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
 
             //Load from classPath
             properties = ConfigUtil.loadProperties(ConfigUtil.CLASSPATH_FILE_FLAG + fileName);
-            Assert.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
 
             //Load from relativePath
             properties = ConfigUtil.loadProperties("target/classes/" + fileName);
-            Assert.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(logOutputType.equals(properties.getProperty(LOG_OUTPUT_TYPE)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
         } finally {
             if (file != null) {
@@ -104,15 +104,15 @@ public class ConfigUtilTest {
 
             //Load from absolutePath
             Properties properties = ConfigUtil.loadProperties(file.getAbsolutePath());
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
             //Load from classPath
             properties = ConfigUtil.loadProperties(ConfigUtil.CLASSPATH_FILE_FLAG + fileName);
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
             //Load from relativePath
             properties = ConfigUtil.loadProperties("target/classes/" + fileName);
-            Assert.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
+            Assertions.assertTrue(dir.equals(properties.getProperty(LOG_DIR)));
 
         } finally {
             if (file != null) {

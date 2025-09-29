@@ -15,14 +15,14 @@
  */
 package com.alibaba.csp.sentinel.util;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.alibaba.csp.sentinel.log.RecordLog;
 import com.alibaba.csp.sentinel.util.function.Tuple2;
@@ -32,7 +32,7 @@ import com.alibaba.csp.sentinel.util.function.Tuple2;
  *
  */
 public class TimeUtilTest {
-    @Before
+    @BeforeEach
     public void initLogging() {
         System.setProperty("csp.sentinel.log.output.type", "console");
     }

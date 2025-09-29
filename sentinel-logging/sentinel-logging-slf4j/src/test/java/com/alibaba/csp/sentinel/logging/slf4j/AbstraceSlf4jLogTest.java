@@ -19,9 +19,9 @@ package com.alibaba.csp.sentinel.logging.slf4j;
 import uk.org.lidalia.slf4jext.Level;
 import uk.org.lidalia.slf4jtest.TestLoggerFactory;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 
 import java.io.PrintStream;
@@ -46,7 +46,7 @@ public abstract class AbstraceSlf4jLogTest {
     protected abstract void warn(String msg, Object... args);
     protected abstract void error(String msg, Object... args);
     
-    @Before
+    @BeforeEach
     public void mockOutput() {
         System.out.println("Try to mock System.out and System.err");
         mockStream = mock(PrintStream.class);
@@ -57,7 +57,7 @@ public abstract class AbstraceSlf4jLogTest {
         TestLoggerFactory.getInstance().setPrintLevel(Level.TRACE);
     }
     
-    @After
+    @AfterEach
     public void restore() {
         if (oldOutStream != null) {
             System.setOut(oldOutStream);

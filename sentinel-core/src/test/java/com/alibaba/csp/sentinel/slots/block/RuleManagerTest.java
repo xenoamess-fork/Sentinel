@@ -1,22 +1,22 @@
 package com.alibaba.csp.sentinel.slots.block;
 
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.regex.Pattern;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 public class RuleManagerTest {
 
     private RuleManager<FlowRule> ruleManager;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         ruleManager = new RuleManager<>();
     }
@@ -82,11 +82,11 @@ public class RuleManagerTest {
         flowRule.setRegex(true);
         flowRule.setResource("{}");
         // Run the test and verify
-        Assert.assertFalse(RuleManager.checkRegexResourceField(flowRule));
+        Assertions.assertFalse(RuleManager.checkRegexResourceField(flowRule));
 
         flowRule.setResource(".*");
         // Run the test and verify
-        Assert.assertTrue(RuleManager.checkRegexResourceField(flowRule));
+        Assertions.assertTrue(RuleManager.checkRegexResourceField(flowRule));
     }
 
     @Test

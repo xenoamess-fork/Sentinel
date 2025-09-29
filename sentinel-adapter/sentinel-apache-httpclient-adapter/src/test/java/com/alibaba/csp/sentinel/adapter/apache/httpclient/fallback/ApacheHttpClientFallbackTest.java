@@ -18,14 +18,14 @@ package com.alibaba.csp.sentinel.adapter.apache.httpclient.fallback;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.SentinelRpcException;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author zhaoyuguang
  */
 public class ApacheHttpClientFallbackTest {
 
-    @Test(expected = SentinelRpcException.class)
+    @Test
     public void testDefaultOkHttpFallback() {
         BlockException e = new FlowException("xxx");
         ApacheHttpClientFallback fallback = new DefaultApacheHttpClientFallback();

@@ -3,9 +3,9 @@ package com.alibaba.csp.sentinel.adapter.gateway.zuul.route;
 import com.alibaba.csp.sentinel.adapter.gateway.zuul.api.route.PrefixRoutePathMatcher;
 import com.alibaba.csp.sentinel.adapter.gateway.zuul.api.route.RegexRoutePathMatcher;
 import com.netflix.zuul.context.RequestContext;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 import static com.alibaba.csp.sentinel.adapter.gateway.zuul.constants.ZuulConstant.SERVICE_ID_KEY;
@@ -24,7 +24,7 @@ public class SentinelZuulRouteTest {
     private RequestContext requestContext = new RequestContext();
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setServerName(SERVER_NAME);
@@ -38,19 +38,19 @@ public class SentinelZuulRouteTest {
     @Test
     public void testPrefixRoutePathMatche() {
         PrefixRoutePathMatcher prefixRoutePathMatcher = new PrefixRoutePathMatcher("/servicea/????.jsp");
-        Assert.assertTrue(prefixRoutePathMatcher.test(requestContext));
+        Assertions.assertTrue(prefixRoutePathMatcher.test(requestContext));
 
         prefixRoutePathMatcher = new PrefixRoutePathMatcher("/servicea/????.do");
-        Assert.assertTrue(!prefixRoutePathMatcher.test(requestContext));
+        Assertions.assertTrue(!prefixRoutePathMatcher.test(requestContext));
     }
 
     @Test
     public void testRegexRoutePathMatcher() {
         RegexRoutePathMatcher regexRoutePathMatcher = new RegexRoutePathMatcher("/servicea/[a-zA-z]+(\\.jsp)");
-        Assert.assertTrue(regexRoutePathMatcher.test(requestContext));
+        Assertions.assertTrue(regexRoutePathMatcher.test(requestContext));
 
         regexRoutePathMatcher = new RegexRoutePathMatcher("/serviceb/[a-zA-z]+(\\.jsp)");
-        Assert.assertTrue(!regexRoutePathMatcher.test(requestContext));
+        Assertions.assertTrue(!regexRoutePathMatcher.test(requestContext));
     }
 
 }

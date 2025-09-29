@@ -17,9 +17,9 @@ package com.alibaba.csp.sentinel.adapter.okhttp.extractor;
 
 import okhttp3.Connection;
 import okhttp3.Request;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author zhaoyuguang

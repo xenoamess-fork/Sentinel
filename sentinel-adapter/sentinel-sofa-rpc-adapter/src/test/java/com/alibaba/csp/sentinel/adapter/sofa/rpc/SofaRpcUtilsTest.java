@@ -16,9 +16,9 @@
 package com.alibaba.csp.sentinel.adapter.sofa.rpc;
 
 import com.alipay.sofa.rpc.core.request.SofaRequest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link SofaRpcUtils}.

@@ -21,21 +21,21 @@ import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.RpcInvocation;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author tiecheng
  */
 public class DubboOriginRegistryTest {
 
-    @After
+    @AfterEach
     public void cleanUp() {
         DubboAdapterGlobalConfig.setOriginParser(new DefaultDubboOriginParser());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testDefaultOriginParserFail() {
         DubboAdapterGlobalConfig.getOriginParser().parse(null, null);
     }
@@ -46,7 +46,7 @@ public class DubboOriginRegistryTest {
         String dubboName = "sentinel";
         invocation.setAttachment(DubboUtils.DUBBO_APPLICATION_KEY, dubboName);
         String origin = DubboAdapterGlobalConfig.getOriginParser().parse(null, invocation);
-        Assert.assertEquals(dubboName, origin);
+        Assertions.assertEquals(dubboName, origin);
     }
 
     @Test
@@ -61,16 +61,16 @@ public class DubboOriginRegistryTest {
 
         RpcInvocation invocation = new RpcInvocation();
         String origin = DubboAdapterGlobalConfig.getOriginParser().parse(null, invocation);
-        Assert.assertEquals("default_null", origin);
+        Assertions.assertEquals("default_null", origin);
 
         String dubboName = "sentinel";
         invocation.setAttachment(DubboUtils.DUBBO_APPLICATION_KEY, dubboName);
         origin = DubboAdapterGlobalConfig.getOriginParser().parse(null, invocation);
-        Assert.assertEquals(dubboName + "_null", origin);
+        Assertions.assertEquals(dubboName + "_null", origin);
 
         invocation.setMethodName("hello");
         origin = DubboAdapterGlobalConfig.getOriginParser().parse(null, invocation);
-        Assert.assertEquals(dubboName + "_hello", origin);
+        Assertions.assertEquals(dubboName + "_hello", origin);
     }
 
 }

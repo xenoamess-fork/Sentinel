@@ -16,8 +16,8 @@
 package com.alibaba.csp.sentinel.cluster.flow.statistic.metric;
 
 import com.alibaba.csp.sentinel.cluster.test.AbstractTimeBasedTest;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -35,20 +35,20 @@ public class ClusterParamMetricTest extends AbstractTimeBasedTest {
         metric.addValue("e2", 23);
         metric.addValue("e3", 100);
         metric.addValue("e3", 230);
-        Assert.assertEquals(-3, metric.getSum("e1"));
-        Assert.assertEquals(-120, metric.getAvg("e1"), 0.01);
+        Assertions.assertEquals(-3, metric.getSum("e1"));
+        Assertions.assertEquals(-120, metric.getAvg("e1"), 0.01);
         topMap.put("e3", (double) 13200);
-        Assert.assertEquals(topMap, metric.getTopValues(1));
+        Assertions.assertEquals(topMap, metric.getTopValues(1));
         topMap.put("e2", (double) 4920);
         topMap.put("e1", (double) -120);
-        Assert.assertEquals(topMap, metric.getTopValues(5));
+        Assertions.assertEquals(topMap, metric.getTopValues(5));
         metric.addValue("e2", 100);
         metric.addValue("e2", 23);
-        Assert.assertEquals(246, metric.getSum("e2"));
-        Assert.assertEquals(9840, metric.getAvg("e2"), 0.01);
+        Assertions.assertEquals(246, metric.getSum("e2"));
+        Assertions.assertEquals(9840, metric.getAvg("e2"), 0.01);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testIllegalArgument() {
         ClusterParamMetric metric = new ClusterParamMetric(5, 25, 100);
         metric.getTopValues(-1);

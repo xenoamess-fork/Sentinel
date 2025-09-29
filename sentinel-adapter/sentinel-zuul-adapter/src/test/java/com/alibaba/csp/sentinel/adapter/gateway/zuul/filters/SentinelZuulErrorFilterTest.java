@@ -17,8 +17,8 @@
 package com.alibaba.csp.sentinel.adapter.gateway.zuul.filters;
 
 import com.netflix.zuul.context.RequestContext;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import static com.alibaba.csp.sentinel.adapter.gateway.zuul.constants.ZuulConstant.ERROR_TYPE;
 
@@ -30,7 +30,7 @@ public class SentinelZuulErrorFilterTest {
     @Test
     public void testFilterType() throws Exception {
         SentinelZuulErrorFilter sentinelZuulErrorFilter = new SentinelZuulErrorFilter();
-        Assert.assertEquals(sentinelZuulErrorFilter.filterType(), ERROR_TYPE);
+        Assertions.assertEquals(sentinelZuulErrorFilter.filterType(), ERROR_TYPE);
     }
 
     @Test
@@ -38,14 +38,14 @@ public class SentinelZuulErrorFilterTest {
         SentinelZuulErrorFilter sentinelZuulErrorFilter = new SentinelZuulErrorFilter();
         RequestContext ctx = RequestContext.getCurrentContext();
         ctx.setThrowable(new RuntimeException());
-        Assert.assertTrue(sentinelZuulErrorFilter.shouldFilter());
+        Assertions.assertTrue(sentinelZuulErrorFilter.shouldFilter());
     }
 
     @Test
     public void testRun() throws Exception {
         SentinelZuulErrorFilter sentinelZuulErrorFilter = new SentinelZuulErrorFilter();
         Object result = sentinelZuulErrorFilter.run();
-        Assert.assertNull(result);
+        Assertions.assertNull(result);
     }
 
 }

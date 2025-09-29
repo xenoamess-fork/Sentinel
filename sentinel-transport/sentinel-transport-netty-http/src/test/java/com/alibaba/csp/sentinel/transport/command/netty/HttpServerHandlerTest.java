@@ -29,9 +29,9 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
 import io.netty.handler.codec.http.*;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.nio.charset.Charset;
@@ -42,7 +42,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
 import static io.netty.handler.codec.http.HttpResponseStatus.OK;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Test cases for {@link HttpServerHandler}.
@@ -59,7 +59,7 @@ public class HttpServerHandlerTest {
 
     private static EmbeddedChannel embeddedChannel;
 
-    @BeforeClass
+    @BeforeEachClass
     public static void beforeClass() throws Exception {
         // Don't execute InitExecutor.doInit, to avoid CommandCenter SPI loaded
         Field[] declaredFields = InitExecutor.class.getDeclaredFields();
@@ -76,7 +76,7 @@ public class HttpServerHandlerTest {
         commandCenter.beforeStart();
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         // The same Handlers in order as the ChannelPipeline in HttpServerInitializer
         HttpRequestDecoder httpRequestDecoder = new HttpRequestDecoder();

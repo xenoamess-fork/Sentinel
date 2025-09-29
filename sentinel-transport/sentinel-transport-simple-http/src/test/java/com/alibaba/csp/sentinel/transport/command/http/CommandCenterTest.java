@@ -17,8 +17,8 @@ package com.alibaba.csp.sentinel.transport.command.http;
 
 import com.alibaba.csp.sentinel.command.CommandCenterProvider;
 import com.alibaba.csp.sentinel.transport.CommandCenter;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class CommandCenterTest {
     @Test
@@ -27,7 +27,7 @@ public class CommandCenterTest {
         try {
             commandCenter.stop();
         } catch (Exception e) {
-            Assert.fail();
+            Assertions.fail();
         }
     }
     @Test
@@ -36,7 +36,7 @@ public class CommandCenterTest {
         try {
             commandCenter.start();
         } catch (Exception e) {
-            Assert.fail();
+            Assertions.fail();
         }
     }
     @Test
@@ -45,7 +45,7 @@ public class CommandCenterTest {
         try {
             commandCenter.beforeStart();
         } catch (Exception e) {
-            Assert.fail();
+            Assertions.fail();
         }
     }
 }

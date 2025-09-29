@@ -16,10 +16,10 @@
 package com.alibaba.csp.sentinel.dashboard.repository.metric;
 
 import com.alibaba.csp.sentinel.dashboard.datasource.entity.MetricEntity;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link InMemoryMetricsRepository}.
@@ -51,13 +51,13 @@ public class InMemoryMetricsRepositoryTest {
     private InMemoryMetricsRepository inMemoryMetricsRepository;
     private ExecutorService executorService;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         inMemoryMetricsRepository = new InMemoryMetricsRepository();
         executorService = Executors.newFixedThreadPool(8);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         executorService.shutdownNow();
     }
@@ -75,7 +75,7 @@ public class InMemoryMetricsRepositoryTest {
         entry.setSuccessQps(1L);
         inMemoryMetricsRepository.save(entry);
         List<String> resources = inMemoryMetricsRepository.listResourcesOfApp("testSave");
-        Assert.assertTrue(resources.size() == 1 && "testResource".equals(resources.get(0)));
+        Assertions.assertTrue(resources.size() == 1 && "testResource".equals(resources.get(0)));
     }
 
 
@@ -95,7 +95,7 @@ public class InMemoryMetricsRepositoryTest {
         }
         inMemoryMetricsRepository.saveAll(entities);
         List<String> result = inMemoryMetricsRepository.listResourcesOfApp("testSaveAll");
-        Assert.assertTrue(result.size() == entities.size());
+        Assertions.assertTrue(result.size() == entities.size());
     }
 
 

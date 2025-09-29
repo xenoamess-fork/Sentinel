@@ -11,9 +11,9 @@ import com.alibaba.csp.sentinel.adapter.gateway.common.api.ApiPredicateItem;
 import com.alibaba.csp.sentinel.adapter.gateway.common.api.GatewayApiDefinitionManager;
 import com.alibaba.csp.sentinel.adapter.gateway.common.rule.GatewayRuleManager;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.http.server.RequestPath;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.web.server.ServerWebExchange;
@@ -77,13 +77,13 @@ public class SentinelGatewayFilterTest {
         assertThat(matchingApis.contains(apiName2)).isTrue();
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<>());
         GatewayRuleManager.loadRules(new HashSet<>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<>());
         GatewayRuleManager.loadRules(new HashSet<>());

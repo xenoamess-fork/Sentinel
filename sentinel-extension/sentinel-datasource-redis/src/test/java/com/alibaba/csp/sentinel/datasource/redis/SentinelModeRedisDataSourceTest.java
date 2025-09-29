@@ -42,7 +42,7 @@ import static org.awaitility.Awaitility.await;
  *
  * @author tiger
  */
-@Ignore(value = "Before run this test, you need to set up your Redis Sentinel.")
+@Disabled(value = "Before run this test, you need to set up your Redis Sentinel.")
 public class SentinelModeRedisDataSourceTest {
 
     private String host = "localhost";
@@ -57,7 +57,7 @@ public class SentinelModeRedisDataSourceTest {
     private final RedisClient client = RedisClient.create(RedisURI.Builder.sentinel(host, redisSentinelPort)
         .withSentinelMasterId(redisSentinelMasterId).build());
 
-    @Before
+    @BeforeEach
     public void initData() {
         Converter<String, List<FlowRule>> flowConfigParser = buildFlowConfigParser();
         RedisConnectionConfig config = RedisConnectionConfig.builder()
@@ -94,14 +94,14 @@ public class SentinelModeRedisDataSourceTest {
             }, Matchers.hasSize(1));
 
         List<FlowRule> rules = FlowRuleManager.getRules();
-        Assert.assertEquals(rules.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
+        Assertions.assertEquals(rules.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
         String value = subCommands.get(ruleKey);
         List<FlowRule> flowRulesValuesInRedis = buildFlowConfigParser().convert(value);
-        Assert.assertEquals(flowRulesValuesInRedis.size(), 1);
-        Assert.assertEquals(flowRulesValuesInRedis.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
+        Assertions.assertEquals(flowRulesValuesInRedis.size(), 1);
+        Assertions.assertEquals(flowRulesValuesInRedis.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
     }
 
-    @After
+    @AfterEach
     public void clearResource() {
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         stringRedisCommands.del(ruleKey);
@@ -120,6 +120,6 @@ public class SentinelModeRedisDataSourceTest {
                 "\"controlBehavior\":0, \"warmUpPeriodSec\":10, \"maxQueueingTimeMs\":500, \"controller\":null}]";
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         String ok = stringRedisCommands.set(ruleKey, flowRulesJson);
-        Assert.assertEquals("OK", ok);
+        Assertions.assertEquals("OK", ok);
     }
 }

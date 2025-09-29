@@ -16,8 +16,8 @@
 package com.alibaba.csp.sentinel.cluster.flow.statistic.concurrent;
 
 import com.alibaba.csp.sentinel.cluster.flow.statistic.concurrent.CurrentConcurrencyManager;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -43,7 +43,7 @@ public class CurrentConcurrencyManagerTest {
         }
         countDownLatch.await();
         pool.shutdown();
-        Assert.assertEquals(1000, CurrentConcurrencyManager.get(111L).get());
-        Assert.assertEquals(2000, CurrentConcurrencyManager.get(222L).get());
+        Assertions.assertEquals(1000, CurrentConcurrencyManager.get(111L).get());
+        Assertions.assertEquals(2000, CurrentConcurrencyManager.get(222L).get());
     }
 }

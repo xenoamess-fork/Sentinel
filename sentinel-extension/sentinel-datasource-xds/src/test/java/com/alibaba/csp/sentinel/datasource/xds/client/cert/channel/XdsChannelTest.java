@@ -16,9 +16,9 @@
 package com.alibaba.csp.sentinel.datasource.xds.client.cert.channel;
 
 import io.envoyproxy.envoy.config.core.v3.Node;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * @author lwj

@@ -23,11 +23,11 @@ import com.alibaba.csp.sentinel.adapter.gateway.common.SentinelGatewayConstants;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.flow.param.ParamFlowRule;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Eric Zhao
@@ -103,12 +103,12 @@ public class GatewayRuleManagerTest {
         assertTrue(GatewayRuleManager.isValidRule(good3));
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         GatewayRuleManager.loadRules(new HashSet<GatewayFlowRule>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         GatewayRuleManager.loadRules(new HashSet<GatewayFlowRule>());
     }

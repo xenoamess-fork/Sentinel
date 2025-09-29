@@ -25,10 +25,10 @@ import io.envoyproxy.envoy.service.ratelimit.v2.RateLimitRequest;
 import io.envoyproxy.envoy.service.ratelimit.v2.RateLimitResponse;
 import io.envoyproxy.envoy.service.ratelimit.v2.RateLimitResponse.Code;
 import io.grpc.stub.StreamObserver;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**

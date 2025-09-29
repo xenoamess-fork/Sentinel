@@ -28,16 +28,16 @@ import com.alipay.sofa.rpc.common.RpcConstants;
 import com.alipay.sofa.rpc.core.request.SofaRequest;
 import com.alipay.sofa.rpc.core.response.SofaResponse;
 import com.alipay.sofa.rpc.filter.FilterInvoker;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -47,12 +47,12 @@ import static org.mockito.Mockito.*;
  */
 public class SentinelSofaRpcProviderFilterTest extends BaseTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         cleanUpAll();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         cleanUpAll();
     }

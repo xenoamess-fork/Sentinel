@@ -25,8 +25,8 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 import com.alibaba.csp.sentinel.transport.util.HttpCommandUtils;
 import com.alibaba.csp.sentinel.util.AssertUtil;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
 import java.util.Map;
@@ -40,7 +40,7 @@ public class InterceptingCommandHandlerTest {
 
     private Map<String, CommandHandler> commandHandlerMap = CommandHandlerProvider.getInstance().namedHandlers();
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         FlowRule flowRule = new FlowRule();
         flowRule.setGrade(RuleConstant.FLOW_GRADE_QPS)

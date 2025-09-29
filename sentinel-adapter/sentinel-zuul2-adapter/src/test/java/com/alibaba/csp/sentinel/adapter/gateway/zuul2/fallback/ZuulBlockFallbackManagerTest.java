@@ -17,8 +17,8 @@
 package com.alibaba.csp.sentinel.adapter.gateway.zuul2.fallback;
 
 import com.alibaba.csp.sentinel.slots.block.flow.FlowException;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author tiger
@@ -45,17 +45,17 @@ public class ZuulBlockFallbackManagerTest {
     public void testRegisterProvider() throws Exception {
         MyNullResponseFallBackProvider myNullResponseFallBackProvider = new MyNullResponseFallBackProvider();
         ZuulBlockFallbackManager.registerProvider(myNullResponseFallBackProvider);
-        Assert.assertEquals(myNullResponseFallBackProvider.getRoute(), ROUTE);
-        Assert.assertNull(myNullResponseFallBackProvider.fallbackResponse(ROUTE, new FlowException("flow ex")));
+        Assertions.assertEquals(myNullResponseFallBackProvider.getRoute(), ROUTE);
+        Assertions.assertNull(myNullResponseFallBackProvider.fallbackResponse(ROUTE, new FlowException("flow ex")));
     }
 
     @Test
     public void clear() {
         MyNullResponseFallBackProvider myNullResponseFallBackProvider = new MyNullResponseFallBackProvider();
         ZuulBlockFallbackManager.registerProvider(myNullResponseFallBackProvider);
-        Assert.assertEquals(myNullResponseFallBackProvider.getRoute(), ROUTE);
+        Assertions.assertEquals(myNullResponseFallBackProvider.getRoute(), ROUTE);
         ZuulBlockFallbackManager.clear();
-        Assert.assertEquals(ZuulBlockFallbackManager.getFallbackProvider(ROUTE).getRoute(), DEFAULT_ROUTE);
+        Assertions.assertEquals(ZuulBlockFallbackManager.getFallbackProvider(ROUTE).getRoute(), DEFAULT_ROUTE);
     }
 
 }

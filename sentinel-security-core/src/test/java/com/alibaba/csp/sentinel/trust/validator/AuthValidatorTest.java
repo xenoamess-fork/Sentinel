@@ -31,8 +31,8 @@ import com.alibaba.csp.sentinel.trust.auth.rule.JwtRule;
 
 import org.jose4j.jwt.JwtClaims;
 import org.jose4j.jwt.NumericDate;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author lwj
@@ -89,13 +89,13 @@ public class AuthValidatorTest {
 
         Rules rules = new Rules(new HashMap<>(), new HashMap<>(), new HashMap<>());
 
-        Assert.assertTrue(AuthValidator.validate(request, rules));
+        Assertions.assertTrue(AuthValidator.validate(request, rules));
 
         rules = new Rules(new HashMap<>(), new HashMap<>(), new HashMap<String, JwtRule>() {{
             put("x", jwtRule);
         }});
 
-        Assert.assertTrue(AuthValidator.validate(request, rules));
+        Assertions.assertTrue(AuthValidator.validate(request, rules));
 
         rules = new Rules(new HashMap<String, AuthRule>() {{
             put("x", okAuthRule);
@@ -103,7 +103,7 @@ public class AuthValidatorTest {
             put("x", jwtRule);
         }});
 
-        Assert.assertTrue(AuthValidator.validate(request, rules));
+        Assertions.assertTrue(AuthValidator.validate(request, rules));
 
         rules = new Rules(new HashMap<String, AuthRule>() {{
             put("x", okAuthRule);
@@ -113,7 +113,7 @@ public class AuthValidatorTest {
             put("x", jwtRule);
         }});
 
-        Assert.assertTrue(AuthValidator.validate(request, rules));
+        Assertions.assertTrue(AuthValidator.validate(request, rules));
 
         rules = new Rules(new HashMap<String, AuthRule>() {{
             put("x", notAuthRule);
@@ -123,7 +123,7 @@ public class AuthValidatorTest {
             put("x", jwtRule);
         }});
 
-        Assert.assertFalse(AuthValidator.validate(request, rules));
+        Assertions.assertFalse(AuthValidator.validate(request, rules));
 
         rules = new Rules(new HashMap<String, AuthRule>() {{
             put("x", okAuthRule);
@@ -133,7 +133,7 @@ public class AuthValidatorTest {
             put("x", jwtRule);
         }});
 
-        Assert.assertFalse(AuthValidator.validate(request, rules));
+        Assertions.assertFalse(AuthValidator.validate(request, rules));
 
         request = new UnifiedHttpRequest.UnifiedHttpRequestBuilder()
             .setPort(8080)
@@ -151,7 +151,7 @@ public class AuthValidatorTest {
             put("x", jwtRule);
         }});
 
-        Assert.assertFalse(AuthValidator.validate(request, rules));
+        Assertions.assertFalse(AuthValidator.validate(request, rules));
 
     }
 
@@ -171,17 +171,17 @@ public class AuthValidatorTest {
         }};
         JwtRule jwtRule = new JwtRule(null, null, null, audis, null, null);
 
-        Assert.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         jwtRule = new JwtRule(null, null, "iss", null, null, null);
 
-        Assert.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         jwtRule = new JwtRule(null, null, "iss", audis, null, null);
-        Assert.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertTrue(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         jwtRule = new JwtRule(null, null, "iss1", audis, null, null);
-        Assert.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         List<String> audisErr = new ArrayList<String>() {{
             add("aud3");
@@ -189,14 +189,14 @@ public class AuthValidatorTest {
         }};
 
         jwtRule = new JwtRule(null, null, "iss1", audis, null, null);
-        Assert.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         jwtRule = new JwtRule(null, null, "iss", audisErr, null, null);
-        Assert.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
 
         jwtRule = new JwtRule(null, null, "iss", audis, null, null);
         jwtClaims.setExpirationTime(NumericDate.fromMilliseconds(System.currentTimeMillis() - 1000000));
-        Assert.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
+        Assertions.assertFalse(AuthValidator.validateJwtRule(jwtRule, jwtClaims));
     }
 
     @Test
@@ -212,25 +212,25 @@ public class AuthValidatorTest {
         authRuleAnd.addChildren(authRuleChild1);
         authRuleAnd.addChildren(authRuleChild2);
 
-        Assert.assertFalse(AuthValidator.validateRule(authRuleAnd, request));
+        Assertions.assertFalse(AuthValidator.validateRule(authRuleAnd, request));
 
         AuthRule authRuleAndNot = new AuthRule(AuthRule.ChildChainType.AND, true);
         authRuleAndNot.addChildren(authRuleChild1);
         authRuleAndNot.addChildren(authRuleChild2);
 
-        Assert.assertTrue(AuthValidator.validateRule(authRuleAndNot, request));
+        Assertions.assertTrue(AuthValidator.validateRule(authRuleAndNot, request));
 
         AuthRule authRuleOr = new AuthRule(AuthRule.ChildChainType.OR);
         authRuleOr.addChildren(authRuleChild1);
         authRuleOr.addChildren(authRuleChild2);
 
-        Assert.assertTrue(AuthValidator.validateRule(authRuleOr, request));
+        Assertions.assertTrue(AuthValidator.validateRule(authRuleOr, request));
 
         AuthRule authRuleOrNot = new AuthRule(AuthRule.ChildChainType.OR, true);
         authRuleOrNot.addChildren(authRuleChild1);
         authRuleOrNot.addChildren(authRuleChild2);
 
-        Assert.assertFalse(AuthValidator.validateRule(authRuleOrNot, request));
+        Assertions.assertFalse(AuthValidator.validateRule(authRuleOrNot, request));
 
     }
 
@@ -278,58 +278,58 @@ public class AuthValidatorTest {
         AuthRule authRuleTrue = new AuthRule(new AuthCondition(AuthType.DESTINATION_IP, new IpMatcher(32, "11.1.1.1")));
         AuthRule authRuleFalse = new AuthRule(
             new AuthCondition(AuthType.DESTINATION_IP, new IpMatcher(32, "11.1.1.0")));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.REMOTE_IP, new IpMatcher(32, "12.1.1.1")));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.REMOTE_IP, new IpMatcher(32, "12.1.1.0")));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.DIRECT_REMOTE_IP, new IpMatcher(32, "13.1.1.1")));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.DIRECT_REMOTE_IP, new IpMatcher(32, "13.1.1.0")));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.HOSTS,
             new StringMatcher("www.abc.com", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.HOSTS,
             new StringMatcher("www.abc.com1", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(
             new AuthCondition(AuthType.METHODS, new StringMatcher("put", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(
             new AuthCondition(AuthType.METHODS, new StringMatcher("get", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.URL_PATH,
             new StringMatcher("/abc/cdf", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.URL_PATH,
             new StringMatcher("/abc/cdferr", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.DESTINATION_PORT, new PortMatcher(8080)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.DESTINATION_PORT, new PortMatcher(8081)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.AUTHENTICATED,
             new StringMatcher("principal", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.AUTHENTICATED,
             new StringMatcher("principalerr", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.REQUESTED_SERVER_NAME,
             new StringMatcher("sni", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.REQUESTED_SERVER_NAME,
             new StringMatcher("snierr", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.HEADER, "header1",
             new StringMatcher("pre12", StringMatcher.MatcherType.EXACT, false)));
@@ -337,30 +337,30 @@ public class AuthValidatorTest {
             new StringMatcher("preerr", StringMatcher.MatcherType.EXACT, false)));
         AuthRule authRuleFalse1 = new AuthRule(new AuthCondition(AuthType.HEADER, "header3",
             new StringMatcher("pre1", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.JWT_PRINCIPALS,
             new StringMatcher("iss/sub", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.JWT_PRINCIPALS,
             new StringMatcher("iss/err", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.JWT_AUDIENCES,
             new StringMatcher("aud1", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.JWT_AUDIENCES,
             new StringMatcher("aud3", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.JWT_PRESENTERS,
             new StringMatcher("azpvalue", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse = new AuthRule(new AuthCondition(AuthType.JWT_PRESENTERS,
             new StringMatcher("azpvalueerr", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
 
         authRuleTrue = new AuthRule(new AuthCondition(AuthType.JWT_CLAIMS, "abc",
             new StringMatcher("abc1", StringMatcher.MatcherType.EXACT, false)));
@@ -368,9 +368,9 @@ public class AuthValidatorTest {
             new StringMatcher("abc3", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse1 = new AuthRule(new AuthCondition(AuthType.JWT_CLAIMS, "abcd",
             new StringMatcher("a", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
+        Assertions.assertTrue(AuthValidator.validateLeafRule(authRuleTrue, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
 
         request = new UnifiedHttpRequest.UnifiedHttpRequestBuilder()
             .setDestIp("11.1.1.1")
@@ -390,8 +390,8 @@ public class AuthValidatorTest {
             new AuthCondition(AuthType.HEADER, "abcd", new StringMatcher("a", StringMatcher.MatcherType.EXACT, false)));
         authRuleFalse1 = new AuthRule(new AuthCondition(AuthType.JWT_CLAIMS, "abcd",
             new StringMatcher("a", StringMatcher.MatcherType.EXACT, false)));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
-        Assert.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse, request));
+        Assertions.assertFalse(AuthValidator.validateLeafRule(authRuleFalse1, request));
 
     }
 

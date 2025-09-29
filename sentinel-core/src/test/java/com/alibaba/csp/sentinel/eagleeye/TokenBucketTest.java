@@ -15,27 +15,31 @@
  */
 package com.alibaba.csp.sentinel.eagleeye;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.TimeUnit;
 
 public class TokenBucketTest {
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testTokenBucketFailToken() {
-        TokenBucket tokenBucket = new TokenBucket(-1, TimeUnit.SECONDS.toMillis(10));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TokenBucket tokenBucket = new TokenBucket(-1, TimeUnit.SECONDS.toMillis(10));
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testTokenBucketFailTime() {
-        TokenBucket tokenBucket = new TokenBucket(10, 10);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            TokenBucket tokenBucket = new TokenBucket(10, 10);
+        });
     }
 
     @Test
     public void testAccept() {
         TokenBucket tokenBucket = new TokenBucket(1, TimeUnit.SECONDS.toMillis(10));
-        Assert.assertTrue(tokenBucket.accept(System.currentTimeMillis()));
-        Assert.assertFalse(tokenBucket.accept(System.currentTimeMillis()));
+        Assertions.assertTrue(tokenBucket.accept(System.currentTimeMillis()));
+        Assertions.assertFalse(tokenBucket.accept(System.currentTimeMillis()));
     }
 }

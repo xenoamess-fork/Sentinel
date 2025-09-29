@@ -17,9 +17,9 @@ package com.alibaba.csp.sentinel.slots.block.flow.tokenbucket;
 
 import com.alibaba.csp.sentinel.concurrent.NamedThreadFactory;
 import com.alibaba.csp.sentinel.test.AbstractTimeBasedTest;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -27,8 +27,8 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
-import static org.junit.Assert.*;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author LearningGp
@@ -37,7 +37,7 @@ public class TokenBucketTest extends AbstractTimeBasedTest {
 
     private static ThreadPoolExecutor threadPoolExecutor;
 
-    @BeforeClass
+    @BeforeAll
     public static void beforeClass() throws Exception {
         threadPoolExecutor = new ThreadPoolExecutor(64, 64, 0,
                 TimeUnit.SECONDS, new LinkedBlockingQueue<Runnable>(),
@@ -45,7 +45,7 @@ public class TokenBucketTest extends AbstractTimeBasedTest {
                 new ThreadPoolExecutor.AbortPolicy());
     }
 
-    @AfterClass
+    @AfterAll
     public static void afterClass() throws Exception {
         threadPoolExecutor.shutdownNow();
     }

@@ -15,7 +15,7 @@
  */
 package com.alibaba.csp.sentinel.log;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -59,10 +59,10 @@ public class LogBaseTest {
             out.close();
 
             //test will make dir
-            //Assert.assertTrue(LogBase.getLogBaseDir().equals("/data/logs/"));
-            Assert.assertTrue(LogBase.isLogNameUsePid());
-            Assert.assertTrue(LogBase.getLogOutputType().equals("file"));
-            Assert.assertTrue(LogBase.getLogCharset().equals("utf-8"));
+            //Assertions.assertTrue(LogBase.getLogBaseDir().equals("/data/logs/"));
+            Assertions.assertTrue(LogBase.isLogNameUsePid());
+            Assertions.assertTrue(LogBase.getLogOutputType().equals("file"));
+            Assertions.assertTrue(LogBase.getLogCharset().equals("utf-8"));
         } finally {
             if (file != null) {
                 file.delete();

@@ -6,16 +6,16 @@ import com.alibaba.csp.sentinel.Tracer;
 import com.alibaba.csp.sentinel.context.ContextUtil;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author quguai
@@ -23,12 +23,12 @@ import static org.junit.Assert.assertTrue;
  */
 public class DegradePartialIntegrationTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         DegradeRuleManager.loadRules(new ArrayList<>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         DegradeRuleManager.loadRules(new ArrayList<>());
     }

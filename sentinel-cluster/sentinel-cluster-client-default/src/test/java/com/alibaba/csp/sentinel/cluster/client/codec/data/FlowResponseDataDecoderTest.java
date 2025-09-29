@@ -18,8 +18,8 @@ package com.alibaba.csp.sentinel.cluster.client.codec.data;
 import com.alibaba.csp.sentinel.cluster.response.data.FlowTokenResponseData;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class FlowResponseDataDecoderTest {
     @Test
@@ -31,6 +31,6 @@ public class FlowResponseDataDecoderTest {
         data.setWaitInMs(13);
         buf.writeInt(12);
         buf.writeInt(13);
-        Assert.assertEquals(decoder.decode(buf), data);
+        Assertions.assertEquals(decoder.decode(buf), data);
     }
 }

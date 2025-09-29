@@ -19,11 +19,11 @@ import com.alibaba.csp.sentinel.config.SentinelConfig;
 import com.alibaba.csp.sentinel.transport.HeartbeatSender;
 import com.alibaba.csp.sentinel.transport.config.TransportConfig;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -31,12 +31,12 @@ import static org.mockito.Mockito.*;
  */
 public class HeartbeatSenderInitFuncTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_INTERVAL_MS);
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_INTERVAL_MS);
     }

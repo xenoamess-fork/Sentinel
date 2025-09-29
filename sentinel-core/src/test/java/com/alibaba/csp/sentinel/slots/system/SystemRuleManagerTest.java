@@ -24,11 +24,11 @@ import com.alibaba.csp.sentinel.EntryType;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Eric Zhao
@@ -97,15 +97,15 @@ public class SystemRuleManagerTest {
         } catch (BlockException ex) {
             blocked = true;
         }
-        assertTrue("The entry should be blocked under SystemRule maxCpuUsage=0", blocked);
+        assertTrue(blocked, "The entry should be blocked under SystemRule maxCpuUsage=0");
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         SystemRuleManager.loadRules(new ArrayList<SystemRule>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         SystemRuleManager.loadRules(new ArrayList<SystemRule>());
     }

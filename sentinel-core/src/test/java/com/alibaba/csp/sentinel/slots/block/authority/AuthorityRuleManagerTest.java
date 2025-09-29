@@ -5,10 +5,10 @@ import java.util.List;
 
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link AuthorityRuleManager}.
@@ -17,7 +17,7 @@ import static org.junit.Assert.*;
  */
 public class AuthorityRuleManagerTest {
 
-    @After
+    @AfterEach
     public void setUp() {
         AuthorityRuleManager.loadRules(null);
     }
@@ -56,7 +56,7 @@ public class AuthorityRuleManagerTest {
         assertTrue(AuthorityRuleManager.isValidRule(ruleD));
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         AuthorityRuleManager.loadRules(null);
     }

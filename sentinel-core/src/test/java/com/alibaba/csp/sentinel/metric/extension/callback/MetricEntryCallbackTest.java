@@ -21,8 +21,8 @@ import com.alibaba.csp.sentinel.metric.extension.MetricExtensionProvider;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowException;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -45,12 +45,12 @@ public class MetricEntryCallbackTest {
         Object[] args = {"args1", "args2"};
         entryCallback.onPass(null, resourceWrapper, null, count, args);
         // assert extension
-        Assert.assertEquals(extension.pass, count);
-        Assert.assertEquals(extension.thread, 1);
+        Assertions.assertEquals(extension.pass, count);
+        Assertions.assertEquals(extension.thread, 1);
         
         // assert advancedExtension
-        Assert.assertEquals(advancedExtension.pass, count);
-        Assert.assertEquals(advancedExtension.concurrency, 1);
+        Assertions.assertEquals(advancedExtension.pass, count);
+        Assertions.assertEquals(advancedExtension.concurrency, 1);
     }
 
     @Test
@@ -68,8 +68,8 @@ public class MetricEntryCallbackTest {
         Object[] args = {"args1", "args2"};
         entryCallback.onBlocked(new FlowException("xx"), context, resourceWrapper, null, count, args);
         // assert extension
-        Assert.assertEquals(extension.block, count);
+        Assertions.assertEquals(extension.block, count);
         // assert advancedExtension
-        Assert.assertEquals(advancedExtension.block, count);
+        Assertions.assertEquals(advancedExtension.block, count);
     }
 }

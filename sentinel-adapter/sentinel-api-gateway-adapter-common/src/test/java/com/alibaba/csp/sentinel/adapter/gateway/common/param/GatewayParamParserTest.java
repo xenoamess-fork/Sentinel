@@ -29,9 +29,9 @@ import com.alibaba.csp.sentinel.adapter.gateway.common.rule.GatewayRuleManager;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.util.function.Predicate;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
@@ -333,14 +333,14 @@ public class GatewayParamParserTest {
         when(parser.getCookieValue(any(), eq(key))).thenReturn(value);
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<ApiDefinition>());
         GatewayRuleManager.loadRules(new HashSet<GatewayFlowRule>());
         GatewayRegexCache.clear();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<ApiDefinition>());
         GatewayRuleManager.loadRules(new HashSet<GatewayFlowRule>());

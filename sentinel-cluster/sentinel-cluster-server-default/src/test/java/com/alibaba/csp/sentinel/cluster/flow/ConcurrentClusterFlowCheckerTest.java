@@ -26,9 +26,9 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.flow.ClusterFlowConfig;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.test.AbstractTimeBasedTest;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
  * @author yunfeiyanggzq
  */
 public class ConcurrentClusterFlowCheckerTest extends AbstractTimeBasedTest {
-    @Before
+    @BeforeEach
     public void setUp() {
         FlowRule rule = new FlowRule();
         ClusterFlowConfig config = new ClusterFlowConfig();
@@ -65,21 +65,21 @@ public class ConcurrentClusterFlowCheckerTest extends AbstractTimeBasedTest {
         ArrayList<Long> list = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
             TokenResult result = ConcurrentClusterFlowChecker.acquireConcurrentToken("127.0.0.1", rule, 1);
-            Assert.assertTrue("fail to acquire token",
+            Assertions.assertTrue("fail to acquire token",
                     result.getStatus() == TokenResultStatus.OK && result.getTokenId() != 0);
             list.add(result.getTokenId());
         }
         for (int i = 0; i < 10; i++) {
             TokenResult result = ConcurrentClusterFlowChecker.acquireConcurrentToken("127.0.0.1", rule, 1);
-            Assert.assertTrue("fail to acquire block token",
+            Assertions.assertTrue("fail to acquire block token",
                     result.getStatus() == TokenResultStatus.BLOCKED);
         }
         for (int i = 0; i < 10; i++) {
             TokenResult result = ConcurrentClusterFlowChecker.releaseConcurrentToken(list.get(i));
-            Assert.assertTrue("fail to release token",
+            Assertions.assertTrue("fail to release token",
                     result.getStatus() == TokenResultStatus.RELEASE_OK);
         }
-        Assert.assertTrue("fail to release token",
+        Assertions.assertTrue("fail to release token",
                 CurrentConcurrencyManager.get(111L).get() == 0 && TokenCacheNodeManager.getSize() == 0);
     }
 
@@ -96,7 +96,7 @@ public class ConcurrentClusterFlowCheckerTest extends AbstractTimeBasedTest {
                 public void run() {
                     assert rule != null;
                     TokenResult result = ConcurrentClusterFlowChecker.acquireConcurrentToken("127.0.0.1", rule, 1);
-                    Assert.assertTrue("concurrent control fail", CurrentConcurrencyManager.get(111L).get() <= rule.getCount());
+                    Assertions.assertTrue("concurrent control fail", CurrentConcurrencyManager.get(111L).get() <= rule.getCount());
                     if (result.getStatus() == TokenResultStatus.OK) {
                         ConcurrentClusterFlowChecker.releaseConcurrentToken(result.getTokenId());
                     }
@@ -108,7 +108,7 @@ public class ConcurrentClusterFlowCheckerTest extends AbstractTimeBasedTest {
         countDownLatch.await();
         pool.shutdown();
         assert rule != null;
-        Assert.assertTrue("fail to acquire and release token",
+        Assertions.assertTrue("fail to acquire and release token",
                 CurrentConcurrencyManager.get(rule.getClusterConfig().getFlowId()).get() == 0 && TokenCacheNodeManager.getSize() == 0);
     }
 
@@ -120,6 +120,6 @@ public class ConcurrentClusterFlowCheckerTest extends AbstractTimeBasedTest {
             ConcurrentClusterFlowChecker.acquireConcurrentToken("127.0.0.1", rule, 1);
         }
         Thread.sleep(3000);
-        Assert.assertTrue("fail to acquire and release token", CurrentConcurrencyManager.get(rule.getClusterConfig().getFlowId()).get() == 0 && TokenCacheNodeManager.getSize() == 0);
+        Assertions.assertTrue("fail to acquire and release token", CurrentConcurrencyManager.get(rule.getClusterConfig().getFlowId()).get() == 0 && TokenCacheNodeManager.getSize() == 0);
     }
 }

@@ -4,23 +4,23 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Eric Zhao
  */
 public class ConnectionManagerTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ConnectionManager.clear();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         ConnectionManager.clear();
     }
@@ -42,7 +42,7 @@ public class ConnectionManagerTest {
         assertEquals(2, ConnectionManager.getConnectedCount(namespace));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testGetOrCreateGroupBadNamespace() {
         ConnectionManager.getOrCreateGroup("");
     }

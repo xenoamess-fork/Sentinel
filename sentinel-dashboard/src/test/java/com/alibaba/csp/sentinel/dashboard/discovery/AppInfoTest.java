@@ -18,11 +18,11 @@ package com.alibaba.csp.sentinel.dashboard.discovery;
 import java.util.ConcurrentModificationException;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.alibaba.csp.sentinel.dashboard.config.DashboardConfig;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AppInfoTest {
 

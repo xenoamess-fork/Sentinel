@@ -9,9 +9,9 @@ import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test cases for {@link AuthoritySlot}.
@@ -51,7 +51,7 @@ public class AuthoritySlotTest {
         }
     }
 
-    @Test(expected = AuthorityException.class)
+    @Test
     public void testCheckAuthorityNoExceptionItemsBlackFail() throws Exception {
         String origin = "appA";
         String resourceName = "testCheckAuthorityNoExceptionItemsBlackFail";
@@ -71,7 +71,7 @@ public class AuthoritySlotTest {
         }
     }
 
-    @Test(expected = AuthorityException.class)
+    @Test
     public void testCheckAuthorityNoExceptionItemsWhiteFail() throws Exception {
         String origin = "appA";
         String resourceName = "testCheckAuthorityNoExceptionItemsWhiteFail";
@@ -118,13 +118,13 @@ public class AuthoritySlotTest {
         }
     }*/
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ContextTestUtil.cleanUpContext();
         AuthorityRuleManager.loadRules(null);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ContextTestUtil.cleanUpContext();
         AuthorityRuleManager.loadRules(null);

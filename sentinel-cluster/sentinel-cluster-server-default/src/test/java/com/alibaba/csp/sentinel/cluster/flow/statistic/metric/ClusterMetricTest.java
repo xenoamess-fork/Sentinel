@@ -17,8 +17,8 @@ package com.alibaba.csp.sentinel.cluster.flow.statistic.metric;
 
 import com.alibaba.csp.sentinel.cluster.flow.statistic.data.ClusterFlowEvent;
 import com.alibaba.csp.sentinel.cluster.test.AbstractTimeBasedTest;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class ClusterMetricTest extends AbstractTimeBasedTest {
 
@@ -30,17 +30,17 @@ public class ClusterMetricTest extends AbstractTimeBasedTest {
         metric.add(ClusterFlowEvent.PASS, 2);
         metric.add(ClusterFlowEvent.PASS, 1);
         metric.add(ClusterFlowEvent.BLOCK, 1);
-        Assert.assertEquals(4, metric.getSum(ClusterFlowEvent.PASS));
-        Assert.assertEquals(1, metric.getSum(ClusterFlowEvent.BLOCK));
-        Assert.assertEquals(160, metric.getAvg(ClusterFlowEvent.PASS), 0.01);
-        Assert.assertEquals(200, metric.tryOccupyNext(ClusterFlowEvent.PASS, 111, 900));
+        Assertions.assertEquals(4, metric.getSum(ClusterFlowEvent.PASS));
+        Assertions.assertEquals(1, metric.getSum(ClusterFlowEvent.BLOCK));
+        Assertions.assertEquals(160, metric.getAvg(ClusterFlowEvent.PASS), 0.01);
+        Assertions.assertEquals(200, metric.tryOccupyNext(ClusterFlowEvent.PASS, 111, 900));
         metric.add(ClusterFlowEvent.PASS, 1);
         metric.add(ClusterFlowEvent.PASS, 2);
         metric.add(ClusterFlowEvent.PASS, 1);
-        Assert.assertEquals(200, metric.tryOccupyNext(ClusterFlowEvent.PASS, 222, 900));
+        Assertions.assertEquals(200, metric.tryOccupyNext(ClusterFlowEvent.PASS, 222, 900));
         metric.add(ClusterFlowEvent.PASS, 1);
         metric.add(ClusterFlowEvent.PASS, 2);
         metric.add(ClusterFlowEvent.PASS, 1);
-        Assert.assertEquals(0, metric.tryOccupyNext(ClusterFlowEvent.PASS, 333, 900));
+        Assertions.assertEquals(0, metric.tryOccupyNext(ClusterFlowEvent.PASS, 333, 900));
     }
 }

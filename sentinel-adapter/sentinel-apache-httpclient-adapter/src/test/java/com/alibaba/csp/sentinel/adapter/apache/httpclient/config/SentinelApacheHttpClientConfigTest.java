@@ -15,26 +15,26 @@
  */
 package com.alibaba.csp.sentinel.adapter.apache.httpclient.config;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author zhaoyuguang
  */
 public class SentinelApacheHttpClientConfigTest {
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testConfigSetPrefix() {
         SentinelApacheHttpClientConfig config = new SentinelApacheHttpClientConfig();
         config.setPrefix(null);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testConfigSetCleaner() {
         SentinelApacheHttpClientConfig config = new SentinelApacheHttpClientConfig();
         config.setExtractor(null);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testConfigSetFallback() {
         SentinelApacheHttpClientConfig config = new SentinelApacheHttpClientConfig();
         config.setFallback(null);

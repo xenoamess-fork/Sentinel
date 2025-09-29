@@ -17,9 +17,9 @@
 package com.alibaba.csp.sentinel.adapter.gateway.zuul.filters;
 
 import com.netflix.zuul.context.RequestContext;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -41,7 +41,7 @@ public class SentinelZuulPreFilterTest {
     @Mock
     private HttpServletRequest httpServletRequest;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         when(httpServletRequest.getContextPath()).thenReturn("");
@@ -55,7 +55,7 @@ public class SentinelZuulPreFilterTest {
     @Test
     public void testFilterType() throws Exception {
         SentinelZuulPreFilter sentinelZuulPreFilter = new SentinelZuulPreFilter();
-        Assert.assertEquals(sentinelZuulPreFilter.filterType(), PRE_TYPE);
+        Assertions.assertEquals(sentinelZuulPreFilter.filterType(), PRE_TYPE);
     }
 
 }

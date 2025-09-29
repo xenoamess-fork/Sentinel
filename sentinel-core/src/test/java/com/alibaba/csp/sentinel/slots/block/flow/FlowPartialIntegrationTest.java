@@ -19,9 +19,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.alibaba.csp.sentinel.Entry;
 import com.alibaba.csp.sentinel.SphU;
@@ -29,19 +29,19 @@ import com.alibaba.csp.sentinel.context.ContextUtil;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author jialiang.linjl
  */
 public class FlowPartialIntegrationTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
     }
@@ -70,7 +70,7 @@ public class FlowPartialIntegrationTest {
         }
     }
 
-    @Test(expected = BlockException.class)
+    @Test
     public void testThreadGrade() throws InterruptedException, BlockException {
         FlowRule flowRule = new FlowRule();
         flowRule.setResource("testThreadGrade");

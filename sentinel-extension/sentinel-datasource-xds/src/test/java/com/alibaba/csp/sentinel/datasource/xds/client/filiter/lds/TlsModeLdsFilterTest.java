@@ -28,9 +28,9 @@ import com.alibaba.csp.sentinel.datasource.xds.util.TestUtil;
 import com.alibaba.csp.sentinel.trust.tls.TlsMode;
 
 import io.envoyproxy.envoy.config.listener.v3.Listener;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author lwj

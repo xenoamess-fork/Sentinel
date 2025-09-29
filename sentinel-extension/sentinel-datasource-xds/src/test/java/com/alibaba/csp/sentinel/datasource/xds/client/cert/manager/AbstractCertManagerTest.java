@@ -21,11 +21,11 @@ import com.alibaba.csp.sentinel.datasource.xds.property.repository.CertPairRepos
 import com.alibaba.csp.sentinel.trust.cert.CertPair;
 
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 /**
  * @author lwj

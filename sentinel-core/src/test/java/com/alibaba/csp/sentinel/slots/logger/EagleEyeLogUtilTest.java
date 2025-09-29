@@ -3,8 +3,8 @@ package com.alibaba.csp.sentinel.slots.logger;
 import com.alibaba.csp.sentinel.log.LogBase;
 import com.alibaba.csp.sentinel.log.RecordLog;
 import org.hamcrest.io.FileMatchers;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.util.concurrent.Callable;
@@ -50,7 +50,7 @@ public class EagleEyeLogUtilTest {
                         return file;
                     }
                 }, FileMatchers.anExistingFile());
-        Assert.assertTrue(file.getAbsolutePath().startsWith(newLogBase));
+        Assertions.assertTrue(file.getAbsolutePath().startsWith(newLogBase));
         deleteLogDir(new File(LogBase.getLogBaseDir()));
     }
 

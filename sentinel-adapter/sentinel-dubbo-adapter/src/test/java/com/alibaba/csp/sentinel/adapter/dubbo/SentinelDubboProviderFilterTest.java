@@ -14,9 +14,9 @@ import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
 import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.Result;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 
@@ -24,7 +24,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -34,12 +34,12 @@ public class SentinelDubboProviderFilterTest extends BaseTest {
 
     private SentinelDubboProviderFilter filter = new SentinelDubboProviderFilter();
 
-    @Before
+    @BeforeEach
     public void setUp() {
         cleanUpAll();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         cleanUpAll();
     }

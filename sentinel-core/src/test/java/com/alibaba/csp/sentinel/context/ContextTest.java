@@ -17,11 +17,11 @@ package com.alibaba.csp.sentinel.context;
 
 import com.alibaba.csp.sentinel.Constants;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link Context} and {@link ContextUtil}.
@@ -31,12 +31,12 @@ import static org.junit.Assert.*;
  */
 public class ContextTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         resetContextMap();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         ContextTestUtil.cleanUpContext();
     }

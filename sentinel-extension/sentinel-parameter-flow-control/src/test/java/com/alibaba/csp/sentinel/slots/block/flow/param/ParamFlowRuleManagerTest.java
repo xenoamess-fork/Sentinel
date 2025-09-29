@@ -21,11 +21,11 @@ import java.util.List;
 
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link ParamFlowRuleManager}.
@@ -35,13 +35,13 @@ import static org.junit.Assert.*;
  */
 public class ParamFlowRuleManagerTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ParamFlowRuleManager.loadRules(null);
         ParameterMetricStorage.getMetricsMap().clear();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ParamFlowRuleManager.loadRules(null);
         ParameterMetricStorage.getMetricsMap().clear();

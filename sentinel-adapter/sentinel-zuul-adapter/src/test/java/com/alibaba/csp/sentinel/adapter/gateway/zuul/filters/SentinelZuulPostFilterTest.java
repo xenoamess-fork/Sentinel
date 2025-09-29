@@ -16,8 +16,8 @@
 
 package com.alibaba.csp.sentinel.adapter.gateway.zuul.filters;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import static com.alibaba.csp.sentinel.adapter.gateway.zuul.constants.ZuulConstant.POST_TYPE;
 
@@ -29,14 +29,14 @@ public class SentinelZuulPostFilterTest {
     @Test
     public void testFilterType() throws Exception {
         SentinelZuulPostFilter sentinelZuulPostFilter = new SentinelZuulPostFilter();
-        Assert.assertEquals(sentinelZuulPostFilter.filterType(), POST_TYPE);
+        Assertions.assertEquals(sentinelZuulPostFilter.filterType(), POST_TYPE);
     }
 
     @Test
     public void testRun() throws Exception {
         SentinelZuulPostFilter sentinelZuulPostFilter = new SentinelZuulPostFilter();
         Object result = sentinelZuulPostFilter.run();
-        Assert.assertNull(result);
+        Assertions.assertNull(result);
     }
 
 }

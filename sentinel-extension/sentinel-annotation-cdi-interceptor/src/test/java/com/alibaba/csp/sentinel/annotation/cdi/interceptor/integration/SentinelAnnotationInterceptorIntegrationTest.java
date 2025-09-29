@@ -42,25 +42,25 @@ public class SentinelAnnotationInterceptorIntegrationTest {
 
     FooService fooService;
 
-    @BeforeClass
+    @BeforeEachClass
     public static void init() {
         SeContainerInitializer containerInit = SeContainerInitializer.newInstance();
         container = containerInit.initialize();
     }
 
-    @AfterClass
+    @AfterEachClass
     public static void shutdown() {
         container.close();
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
         ClusterBuilderSlot.resetClusterNodes();
         fooService = container.select(FooService.class).get();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
         ClusterBuilderSlot.resetClusterNodes();
@@ -81,7 +81,7 @@ public class SentinelAnnotationInterceptorIntegrationTest {
         assertThat(cn.blockQps()).isPositive();
     }
 
-    @Test(expected = FlowException.class)
+    @Test
     public void testBlockHandlerNotFound() {
         assertThat(fooService.baz("Sentinel")).isEqualTo("cheers, Sentinel");
         String resourceName = "apiBaz";

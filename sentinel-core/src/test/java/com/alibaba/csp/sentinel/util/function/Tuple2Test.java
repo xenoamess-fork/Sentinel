@@ -15,8 +15,8 @@
  */
 package com.alibaba.csp.sentinel.util.function;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class Tuple2Test {
 
@@ -24,6 +24,6 @@ public class Tuple2Test {
     public void testSwap() {
         Tuple2 tupleOld = new Tuple2(1, 2);
         Tuple2 tupleNew = tupleOld.swap();
-        Assert.assertEquals(new Tuple2(2, 1), tupleNew);
+        Assertions.assertEquals(new Tuple2(2, 1), tupleNew);
     }
 }

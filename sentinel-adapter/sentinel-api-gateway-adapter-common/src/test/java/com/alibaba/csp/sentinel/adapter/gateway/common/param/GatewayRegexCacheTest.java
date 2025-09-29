@@ -15,9 +15,9 @@
  */
 package com.alibaba.csp.sentinel.adapter.gateway.common.param;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -26,12 +26,12 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class GatewayRegexCacheTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         GatewayRegexCache.clear();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         GatewayRegexCache.clear();
     }

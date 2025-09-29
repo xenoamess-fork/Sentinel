@@ -15,70 +15,70 @@
  */
 package com.alibaba.csp.sentinel.util;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class StringUtilTest {
 
   @Test
   public void testCapitalize() {
-    Assert.assertNull(StringUtil.capitalize(null));
-    Assert.assertEquals("Foo", StringUtil.capitalize("foo"));
+    Assertions.assertNull(StringUtil.capitalize(null));
+    Assertions.assertEquals("Foo", StringUtil.capitalize("foo"));
   }
 
   @Test
   public void testEqualsIgnoreCase() {
-    Assert.assertFalse(StringUtil.equalsIgnoreCase("", "BCCC"));
-    Assert.assertFalse(StringUtil.equalsIgnoreCase(null, ""));
-    Assert.assertTrue(StringUtil.equalsIgnoreCase("", ""));
-    Assert.assertTrue(StringUtil.equalsIgnoreCase("BcCc", "BCCC"));
-    Assert.assertTrue(StringUtil.equalsIgnoreCase(null, null));
+    Assertions.assertFalse(StringUtil.equalsIgnoreCase("", "BCCC"));
+    Assertions.assertFalse(StringUtil.equalsIgnoreCase(null, ""));
+    Assertions.assertTrue(StringUtil.equalsIgnoreCase("", ""));
+    Assertions.assertTrue(StringUtil.equalsIgnoreCase("BcCc", "BCCC"));
+    Assertions.assertTrue(StringUtil.equalsIgnoreCase(null, null));
   }
 
   @Test
   public void testEquals() {
-    Assert.assertFalse(StringUtil.equals(null, ""));
-    Assert.assertFalse(StringUtil.equals("\"", "\"#\"\"\"\"\"\""));
-    Assert.assertTrue(StringUtil.equals(null, null));
+    Assertions.assertFalse(StringUtil.equals(null, ""));
+    Assertions.assertFalse(StringUtil.equals("\"", "\"#\"\"\"\"\"\""));
+    Assertions.assertTrue(StringUtil.equals(null, null));
   }
 
   @Test
   public void testIsBlank() {
-    Assert.assertFalse(StringUtil.isBlank("!!!!"));
-    Assert.assertTrue(StringUtil.isBlank(null));
-    Assert.assertTrue(StringUtil.isBlank("\n\n"));
-    Assert.assertTrue(StringUtil.isBlank(""));
+    Assertions.assertFalse(StringUtil.isBlank("!!!!"));
+    Assertions.assertTrue(StringUtil.isBlank(null));
+    Assertions.assertTrue(StringUtil.isBlank("\n\n"));
+    Assertions.assertTrue(StringUtil.isBlank(""));
   }
 
   @Test
   public void testIsEmpty() {
-    Assert.assertFalse(StringUtil.isEmpty("bar"));
-    Assert.assertTrue(StringUtil.isEmpty(""));
+    Assertions.assertFalse(StringUtil.isEmpty("bar"));
+    Assertions.assertTrue(StringUtil.isEmpty(""));
   }
 
   @Test
   public void testIsNotBlank() {
-    Assert.assertFalse(StringUtil.isNotBlank(""));
-    Assert.assertTrue(StringUtil.isNotBlank("\"###"));
+    Assertions.assertFalse(StringUtil.isNotBlank(""));
+    Assertions.assertTrue(StringUtil.isNotBlank("\"###"));
   }
 
   @Test
   public void testIsNotEmpty() {
-    Assert.assertFalse(StringUtil.isNotEmpty(""));
-    Assert.assertTrue(StringUtil.isNotEmpty("foo"));
+    Assertions.assertFalse(StringUtil.isNotEmpty(""));
+    Assertions.assertTrue(StringUtil.isNotEmpty("foo"));
   }
 
   @Test
   public void testTrim() {
-    Assert.assertNull(StringUtil.trim(null));
-    Assert.assertEquals("", StringUtil.trim(""));
-    Assert.assertEquals("foo", StringUtil.trim("foo  "));
+    Assertions.assertNull(StringUtil.trim(null));
+    Assertions.assertEquals("", StringUtil.trim(""));
+    Assertions.assertEquals("foo", StringUtil.trim("foo  "));
   }
 
   @Test
   public void testTrimToEmpty() {
-    Assert.assertEquals("", StringUtil.trimToEmpty(""));
-    Assert.assertEquals("", StringUtil.trimToEmpty(null));
+    Assertions.assertEquals("", StringUtil.trimToEmpty(""));
+    Assertions.assertEquals("", StringUtil.trimToEmpty(null));
   }
 
 }

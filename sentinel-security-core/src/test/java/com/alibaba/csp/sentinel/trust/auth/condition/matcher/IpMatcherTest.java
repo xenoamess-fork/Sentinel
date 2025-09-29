@@ -15,10 +15,10 @@
  */
 package com.alibaba.csp.sentinel.trust.auth.condition.matcher;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author lwj
@@ -40,12 +40,12 @@ public class IpMatcherTest {
     @Test
     public void testMatch() {
         IpMatcher ipMatcher = new IpMatcher(32, "127.0.0.1");
-        Assert.assertTrue(ipMatcher.match("127.0.0.1"));
-        Assert.assertFalse(ipMatcher.match("127.0.0.2"));
+        Assertions.assertTrue(ipMatcher.match("127.0.0.1"));
+        Assertions.assertFalse(ipMatcher.match("127.0.0.2"));
 
         ipMatcher = new IpMatcher(8, "127.0.0.0");
-        Assert.assertTrue(ipMatcher.match("127.0.0.0"));
-        Assert.assertTrue(ipMatcher.match("127.255.0.0"));
-        Assert.assertFalse(ipMatcher.match("128.0.0.0"));
+        Assertions.assertTrue(ipMatcher.match("127.0.0.0"));
+        Assertions.assertTrue(ipMatcher.match("127.255.0.0"));
+        Assertions.assertFalse(ipMatcher.match("128.0.0.0"));
     }
 }

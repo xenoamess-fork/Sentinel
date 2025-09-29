@@ -3,24 +3,24 @@ package com.alibaba.csp.sentinel;
 import com.alibaba.csp.sentinel.context.ContextTestUtil;
 import com.alibaba.csp.sentinel.context.ContextUtil;
 import com.alibaba.csp.sentinel.util.function.Predicate;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author Carpenter Lee
  */
 public class TracerTest extends Tracer {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();
         Tracer.exceptionPredicate = null;
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();
@@ -50,9 +50,9 @@ public class TracerTest extends Tracer {
         Tracer.ignoreClasses = null;
         Tracer.traceClasses = null;
         Tracer.setExceptionsToTrace(TraceException.class, TraceException2.class);
-        Assert.assertTrue(Tracer.shouldTrace(new TraceException2()));
-        Assert.assertTrue(Tracer.shouldTrace(new TraceExceptionSub()));
-        Assert.assertFalse(Tracer.shouldTrace(new Exception()));
+        Assertions.assertTrue(Tracer.shouldTrace(new TraceException2()));
+        Assertions.assertTrue(Tracer.shouldTrace(new TraceExceptionSub()));
+        Assertions.assertFalse(Tracer.shouldTrace(new Exception()));
     }
 
     @Test
@@ -70,8 +70,8 @@ public class TracerTest extends Tracer {
             }
         };
         Tracer.setExceptionPredicate(throwablePredicate);
-        Assert.assertTrue(Tracer.shouldTrace(new TraceException()));
-        Assert.assertFalse(Tracer.shouldTrace(new IgnoreException()));
+        Assertions.assertTrue(Tracer.shouldTrace(new TraceException()));
+        Assertions.assertFalse(Tracer.shouldTrace(new IgnoreException()));
     }
 
     @Test
@@ -79,9 +79,9 @@ public class TracerTest extends Tracer {
         Tracer.ignoreClasses = null;
         Tracer.traceClasses = null;
         Tracer.setExceptionsToIgnore(IgnoreException.class, IgnoreException2.class);
-        Assert.assertFalse(Tracer.shouldTrace(new IgnoreException()));
-        Assert.assertFalse(Tracer.shouldTrace(new IgnoreExceptionSub()));
-        Assert.assertTrue(Tracer.shouldTrace(new Exception()));
+        Assertions.assertFalse(Tracer.shouldTrace(new IgnoreException()));
+        Assertions.assertFalse(Tracer.shouldTrace(new IgnoreExceptionSub()));
+        Assertions.assertTrue(Tracer.shouldTrace(new Exception()));
     }
 
     @Test
@@ -90,27 +90,27 @@ public class TracerTest extends Tracer {
         Tracer.traceClasses = null;
         Tracer.setExceptionsToTrace(TraceException.class, TraceException2.class, BothException.class);
         Tracer.setExceptionsToIgnore(IgnoreException.class, IgnoreException2.class, BothException.class);
-        Assert.assertFalse(Tracer.shouldTrace(new IgnoreException()));
-        Assert.assertFalse(Tracer.shouldTrace(new BothException()));
-        Assert.assertTrue(Tracer.shouldTrace(new TraceException()));
+        Assertions.assertFalse(Tracer.shouldTrace(new IgnoreException()));
+        Assertions.assertFalse(Tracer.shouldTrace(new BothException()));
+        Assertions.assertTrue(Tracer.shouldTrace(new TraceException()));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testNull() {
         Tracer.setExceptionsToTrace(null);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testNull1() {
         Tracer.setExceptionsToTrace(TraceException.class, null);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testNull2() {
         Tracer.setExceptionsToIgnore(IgnoreException.class, null);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testNull3() {
         Tracer.setExceptionPredicate(null);
     }

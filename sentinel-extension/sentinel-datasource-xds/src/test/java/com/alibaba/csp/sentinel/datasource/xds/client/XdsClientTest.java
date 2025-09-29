@@ -27,7 +27,7 @@ import com.alibaba.csp.sentinel.datasource.xds.property.XdsProperty;
 import com.alibaba.csp.sentinel.datasource.xds.util.TestUtil;
 
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 
 /**

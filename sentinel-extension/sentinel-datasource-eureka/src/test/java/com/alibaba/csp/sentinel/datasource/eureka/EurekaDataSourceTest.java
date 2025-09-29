@@ -22,9 +22,9 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -79,7 +79,7 @@ public class EurekaDataSourceTest {
                         return FlowRuleManager.getRules().size() > 0;
                     }
                 });
-        Assert.assertTrue(FlowRuleManager.getRules().size() > 0);
+        Assertions.assertTrue(FlowRuleManager.getRules().size() > 0);
     }
 
 

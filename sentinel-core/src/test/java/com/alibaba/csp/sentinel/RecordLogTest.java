@@ -18,12 +18,12 @@ package com.alibaba.csp.sentinel;
 import com.alibaba.csp.sentinel.log.LogBase;
 import com.alibaba.csp.sentinel.log.RecordLog;
 import com.alibaba.csp.sentinel.util.PidUtil;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author xuyue
@@ -55,7 +55,7 @@ public class RecordLogTest {
 
         RecordLog.info("testChangeLogBase");
         String logFileName = LogBase.getLogBaseDir();
-        Assert.assertTrue(newLogBase.equals(logFileName));
+        Assertions.assertTrue(newLogBase.equals(logFileName));
         File[] files = new File(logFileName).listFiles();
         assertTrue(files != null && files.length > 0);
         deleteLogDir(new File(newLogBase));

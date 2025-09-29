@@ -21,8 +21,8 @@ import com.alibaba.csp.sentinel.datasource.spring.cloud.config.SentinelRuleStora
 import com.alibaba.csp.sentinel.datasource.spring.cloud.config.config.DataSourceBootstrapConfiguration;
 import com.alibaba.csp.sentinel.datasource.spring.cloud.config.server.ConfigServer;
 import com.alibaba.csp.sentinel.util.StringUtil;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,8 +49,8 @@ public class SentinelRuleLocatorTests {
 
     @Test
     public void testAutoLoad() {
-        Assert.assertTrue(sentinelRulesSourceLocator != null);
-        Assert.assertTrue(environment != null);
+        Assertions.assertTrue(sentinelRulesSourceLocator != null);
+        Assertions.assertTrue(environment != null);
     }
 
 
@@ -64,7 +64,7 @@ public class SentinelRuleLocatorTests {
         configClientProperties.setUri(new String[]{"http://localhost:10086/"});
         SentinelRuleLocator sentinelRulesSourceLocator = new SentinelRuleLocator(configClientProperties, environment);
         sentinelRulesSourceLocator.locate(environment);
-        Assert.assertTrue(StringUtil.isNotBlank(SentinelRuleStorage.retrieveRule("flow_rule")));
+        Assertions.assertTrue(StringUtil.isNotBlank(SentinelRuleStorage.retrieveRule("flow_rule")));
 
     }
 

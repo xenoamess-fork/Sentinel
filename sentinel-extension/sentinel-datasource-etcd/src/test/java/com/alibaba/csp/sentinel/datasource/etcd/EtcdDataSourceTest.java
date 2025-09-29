@@ -23,11 +23,11 @@ import com.alibaba.fastjson.JSON;
 import io.etcd.jetcd.ByteSequence;
 import io.etcd.jetcd.Client;
 import io.etcd.jetcd.KV;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,20 +37,20 @@ import java.util.List;
  * @author lianglin
  * @since 1.7.0
  */
-@Ignore(value = "Before run this test, you need to set up your etcd server.")
+@Disabled(value = "Before run this test, you need to set up your etcd server.")
 public class EtcdDataSourceTest {
 
 
     private final String endPoints = "http://127.0.0.1:2379";
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         SentinelConfig.setConfig(EtcdConfig.END_POINTS, endPoints);
         FlowRuleManager.loadRules(new ArrayList<>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         SentinelConfig.setConfig(EtcdConfig.END_POINTS, "");
         FlowRuleManager.loadRules(new ArrayList<>());
@@ -64,10 +64,10 @@ public class EtcdDataSourceTest {
                 .build().getKVClient();
 
         kvClient.put(ByteSequence.from("foo".getBytes()), ByteSequence.from("test".getBytes()));
-        Assert.assertNotNull(dataSource.readSource().equals("test"));
+        Assertions.assertNotNull(dataSource.readSource().equals("test"));
 
         kvClient.put(ByteSequence.from("foo".getBytes()), ByteSequence.from("test2".getBytes()));
-        Assert.assertNotNull(dataSource.getProperty().equals("test2"));
+        Assertions.assertNotNull(dataSource.getProperty().equals("test2"));
     }
 
     @Test
@@ -95,9 +95,9 @@ public class EtcdDataSourceTest {
         Thread.sleep(1000);
 
         FlowRule flowRule = FlowRuleManager.getRules().get(0);
-        Assert.assertTrue(flowRule.getResource().equals("TestResource"));
-        Assert.assertTrue(flowRule.getCount() == 5.0);
-        Assert.assertTrue(flowRule.getGrade() == 1);
+        Assertions.assertTrue(flowRule.getResource().equals("TestResource"));
+        Assertions.assertTrue(flowRule.getCount() == 5.0);
+        Assertions.assertTrue(flowRule.getGrade() == 1);
 
         final String rule2 = "[\n"
                 + "  {\n"
@@ -114,9 +114,9 @@ public class EtcdDataSourceTest {
         Thread.sleep(1000);
 
         flowRule = FlowRuleManager.getRules().get(0);
-        Assert.assertTrue(flowRule.getResource().equals("TestResource"));
-        Assert.assertTrue(flowRule.getCount() == 6.0);
-        Assert.assertTrue(flowRule.getGrade() == 3);
+        Assertions.assertTrue(flowRule.getResource().equals("TestResource"));
+        Assertions.assertTrue(flowRule.getCount() == 6.0);
+        Assertions.assertTrue(flowRule.getGrade() == 3);
 
 
     }

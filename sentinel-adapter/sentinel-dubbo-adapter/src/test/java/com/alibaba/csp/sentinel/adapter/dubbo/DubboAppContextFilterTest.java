@@ -5,11 +5,11 @@ import com.alibaba.dubbo.common.URL;
 import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.RpcContext;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -19,12 +19,12 @@ public class DubboAppContextFilterTest extends BaseTest {
 
     private DubboAppContextFilter filter = new DubboAppContextFilter();
 
-    @Before
+    @BeforeEach
     public void setUp() {
         cleanUpAll();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         cleanUpAll();
     }

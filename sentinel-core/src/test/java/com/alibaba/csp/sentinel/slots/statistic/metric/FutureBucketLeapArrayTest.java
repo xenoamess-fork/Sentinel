@@ -3,9 +3,9 @@ package com.alibaba.csp.sentinel.slots.statistic.metric;
 import com.alibaba.csp.sentinel.slots.statistic.metric.occupy.FutureBucketLeapArray;
 import com.alibaba.csp.sentinel.util.TimeUtil;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Test cases for {@link FutureBucketLeapArray}.

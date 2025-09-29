@@ -16,9 +16,9 @@
 package com.alibaba.csp.sentinel.demo.log.logback;
 
 import com.alibaba.csp.sentinel.log.RecordLog;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.contrib.java.lang.system.SystemOutRule;
 
 /**
@@ -39,7 +39,7 @@ public class RecordLogTest {
             log.clearLog();
             RecordLog.info("Count {}", count);
             String str = String.format("INFO  sentinelRecordLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // warn test
@@ -47,7 +47,7 @@ public class RecordLogTest {
             log.clearLog();
             RecordLog.warn("Count {}", count);
             String str = String.format("WARN  sentinelRecordLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // trace test
@@ -55,7 +55,7 @@ public class RecordLogTest {
             log.clearLog();
             RecordLog.trace("Count {}", count);
             String str = String.format("TRACE sentinelRecordLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // debug test
@@ -63,7 +63,7 @@ public class RecordLogTest {
             log.clearLog();
             RecordLog.debug("Count {}", count);
             String str = String.format("DEBUG sentinelRecordLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // test error
@@ -71,7 +71,7 @@ public class RecordLogTest {
             log.clearLog();
             RecordLog.error("Count {}", count);
             String str = String.format("ERROR sentinelRecordLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
     }
 
@@ -85,31 +85,31 @@ public class RecordLogTest {
         RecordLog.info("Error", e);
         // split the log for test
         String[] logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("INFO  sentinelRecordLogger - Error", logSplit[0]);
+        Assertions.assertEquals("INFO  sentinelRecordLogger - Error", logSplit[0]);
 
         // warn test
         log.clearLog();
         RecordLog.warn("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("WARN  sentinelRecordLogger - Error", logSplit[0]);
+        Assertions.assertEquals("WARN  sentinelRecordLogger - Error", logSplit[0]);
 
         // trace test
         log.clearLog();
         RecordLog.trace("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("TRACE sentinelRecordLogger - Error", logSplit[0]);
+        Assertions.assertEquals("TRACE sentinelRecordLogger - Error", logSplit[0]);
 
         // debug test
         log.clearLog();
         RecordLog.debug("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("DEBUG sentinelRecordLogger - Error", logSplit[0]);
+        Assertions.assertEquals("DEBUG sentinelRecordLogger - Error", logSplit[0]);
 
         // error test
         log.clearLog();
         RecordLog.error("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("ERROR sentinelRecordLogger - Error", logSplit[0]);
+        Assertions.assertEquals("ERROR sentinelRecordLogger - Error", logSplit[0]);
     }
 
 }

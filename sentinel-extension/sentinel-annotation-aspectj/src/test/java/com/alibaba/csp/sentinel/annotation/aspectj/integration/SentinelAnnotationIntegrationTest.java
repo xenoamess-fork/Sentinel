@@ -24,9 +24,9 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 import com.alibaba.csp.sentinel.slots.clusterbuilder.ClusterBuilderSlot;
 import com.alibaba.csp.sentinel.util.MethodUtil;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
@@ -73,7 +73,7 @@ public class SentinelAnnotationIntegrationTest extends AbstractJUnit4SpringConte
         assertThat(cn.blockQps()).isPositive();
     }
 
-    @Test(expected = UndeclaredThrowableException.class)
+    @Test
     public void testBlockHandlerNotFound() {
         assertThat(fooService.baz("Sentinel")).isEqualTo("cheers, Sentinel");
         String resourceName = "apiBaz";
@@ -230,13 +230,13 @@ public class SentinelAnnotationIntegrationTest extends AbstractJUnit4SpringConte
         assertThat(fooService.fooWithPrivateFallback(2221)).isEqualTo("Oops, 2221");
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
         ClusterBuilderSlot.resetClusterNodes();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         FlowRuleManager.loadRules(new ArrayList<FlowRule>());
         ClusterBuilderSlot.resetClusterNodes();

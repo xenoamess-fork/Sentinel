@@ -31,13 +31,14 @@ import com.alibaba.csp.sentinel.slots.nodeselector.NodeSelectorSlot;
 import com.alibaba.csp.sentinel.slots.statistic.StatisticSlot;
 import com.alibaba.csp.sentinel.slots.system.SystemSlot;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
 /**
@@ -47,12 +48,12 @@ import static org.hamcrest.Matchers.*;
  */
 public class SpiLoaderTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         SpiLoader.resetAndClearAll();
     }
 
-    @Before
+    @BeforeEach
     public void tearDown() {
         SpiLoader.resetAndClearAll();
     }

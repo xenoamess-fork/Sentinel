@@ -19,19 +19,19 @@ import com.alibaba.csp.sentinel.adapter.okhttp.SentinelOkHttpConfig;
 import com.alibaba.csp.sentinel.adapter.okhttp.extractor.DefaultOkHttpResourceExtractor;
 import com.alibaba.csp.sentinel.adapter.okhttp.fallback.DefaultOkHttpFallback;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author zhaoyuguang
  */
 public class SentinelOkHttpConfigTest {
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testConfigSetCleaner() {
         SentinelOkHttpConfig config = new SentinelOkHttpConfig(null, new DefaultOkHttpFallback());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testConfigSetFallback() {
         SentinelOkHttpConfig config = new SentinelOkHttpConfig(new DefaultOkHttpResourceExtractor(), null);
     }

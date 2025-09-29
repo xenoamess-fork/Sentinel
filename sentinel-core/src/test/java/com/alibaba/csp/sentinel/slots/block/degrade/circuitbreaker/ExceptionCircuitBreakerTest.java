@@ -15,15 +15,15 @@
  */
 package com.alibaba.csp.sentinel.slots.block.degrade.circuitbreaker;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
@@ -36,12 +36,12 @@ import com.alibaba.csp.sentinel.test.AbstractTimeBasedTest;
  */
 public class ExceptionCircuitBreakerTest extends AbstractTimeBasedTest {
     
-    @Before
+    @BeforeEach
     public void setUp() {
         DegradeRuleManager.loadRules(new ArrayList<DegradeRule>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         DegradeRuleManager.loadRules(new ArrayList<DegradeRule>());
     }

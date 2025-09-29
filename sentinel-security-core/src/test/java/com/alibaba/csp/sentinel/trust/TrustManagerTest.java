@@ -15,8 +15,8 @@
  */
 package com.alibaba.csp.sentinel.trust;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author lwj
@@ -31,7 +31,7 @@ public class TrustManagerTest {
         for (int i = 0; i < 100; i++) {
             TrustManager.getInstance().storeCertPair(null);
         }
-        Assert.assertEquals(100, s[0]);
+        Assertions.assertEquals(100, s[0]);
     }
 
     @Test
@@ -41,7 +41,7 @@ public class TrustManagerTest {
         for (int i = 0; i < 100; i++) {
             TrustManager.getInstance().storeTlsMode(null);
         }
-        Assert.assertEquals(100, s[0]);
+        Assertions.assertEquals(100, s[0]);
     }
 
     @Test
@@ -51,6 +51,6 @@ public class TrustManagerTest {
         for (int i = 0; i < 100; i++) {
             TrustManager.getInstance().storeRules(null);
         }
-        Assert.assertEquals(100, s[0]);
+        Assertions.assertEquals(100, s[0]);
     }
 }

@@ -21,11 +21,11 @@ import java.util.Arrays;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.degrade.circuitbreaker.CircuitBreaker;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link DegradeRuleManager}.
@@ -34,12 +34,12 @@ import static org.junit.Assert.*;
  */
 public class DegradeRuleManagerTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         DegradeRuleManager.loadRules(new ArrayList<DegradeRule>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         DegradeRuleManager.loadRules(new ArrayList<DegradeRule>());
     }

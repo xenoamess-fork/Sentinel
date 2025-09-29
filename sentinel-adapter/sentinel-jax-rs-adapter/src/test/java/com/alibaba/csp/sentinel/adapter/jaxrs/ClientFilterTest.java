@@ -30,10 +30,10 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 import com.alibaba.csp.sentinel.slots.clusterbuilder.ClusterBuilderSlot;
 import com.alibaba.csp.sentinel.util.StringUtil;
 import com.alibaba.csp.sentinel.util.function.Supplier;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.util.SocketUtils;
@@ -48,8 +48,8 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.concurrent.*;
 
-import static org.junit.Assert.*;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * @author sea
@@ -66,7 +66,7 @@ public class ClientFilterTest {
 
     static ConfigurableApplicationContext ctx;
 
-    @BeforeClass
+    @BeforeEachClass
     public static void startApplication() {
         client = ClientBuilder.newBuilder()
                 .connectTimeout(3, TimeUnit.SECONDS)
@@ -79,7 +79,7 @@ public class ClientFilterTest {
         ctx = springApplication.run("--spring.profiles.active=client", "--server.port=" + port);
     }
 
-    @AfterClass
+    @AfterEachClass
     public static void shutdown() {
         ctx.close();
 
@@ -103,7 +103,7 @@ public class ClientFilterTest {
         }
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         FlowRuleManager.loadRules(null);
         ClusterBuilderSlot.resetClusterNodes();

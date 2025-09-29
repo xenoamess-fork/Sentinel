@@ -15,8 +15,8 @@
  */
 package com.alibaba.csp.sentinel.trust.auth.condition.matcher;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author lwj
@@ -27,68 +27,68 @@ public class StringMatcherTest {
     @Test
     public void testExactMatch() {
         StringMatcher stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.EXACT, true);
-        Assert.assertTrue(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("abcd"));
+        Assertions.assertTrue(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("abcd"));
 
         stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.EXACT, false);
-        Assert.assertTrue(stringMatcher.match("Abc"));
-        Assert.assertFalse(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("abcd"));
+        Assertions.assertTrue(stringMatcher.match("Abc"));
+        Assertions.assertFalse(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("abcd"));
     }
 
     @Test
     public void testPrefixMatch() {
         StringMatcher stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.PREFIX, true);
-        Assert.assertTrue(stringMatcher.match("abc"));
-        Assert.assertTrue(stringMatcher.match("abcd"));
-        Assert.assertFalse(stringMatcher.match("acdd"));
+        Assertions.assertTrue(stringMatcher.match("abc"));
+        Assertions.assertTrue(stringMatcher.match("abcd"));
+        Assertions.assertFalse(stringMatcher.match("acdd"));
 
         stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.PREFIX, false);
-        Assert.assertTrue(stringMatcher.match("Abc"));
-        Assert.assertTrue(stringMatcher.match("Abcd"));
-        Assert.assertFalse(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("abcd"));
+        Assertions.assertTrue(stringMatcher.match("Abc"));
+        Assertions.assertTrue(stringMatcher.match("Abcd"));
+        Assertions.assertFalse(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("abcd"));
     }
 
     @Test
     public void testSuffixMatch() {
         StringMatcher stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.SUFFIX, true);
-        Assert.assertTrue(stringMatcher.match("abc"));
-        Assert.assertTrue(stringMatcher.match("1abc"));
-        Assert.assertFalse(stringMatcher.match("1acd"));
+        Assertions.assertTrue(stringMatcher.match("abc"));
+        Assertions.assertTrue(stringMatcher.match("1abc"));
+        Assertions.assertFalse(stringMatcher.match("1acd"));
 
         stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.SUFFIX, false);
-        Assert.assertTrue(stringMatcher.match("Abc"));
-        Assert.assertTrue(stringMatcher.match("1Abc"));
-        Assert.assertFalse(stringMatcher.match("1abc"));
-        Assert.assertFalse(stringMatcher.match("1abcd"));
+        Assertions.assertTrue(stringMatcher.match("Abc"));
+        Assertions.assertTrue(stringMatcher.match("1Abc"));
+        Assertions.assertFalse(stringMatcher.match("1abc"));
+        Assertions.assertFalse(stringMatcher.match("1abcd"));
     }
 
     @Test
     public void testContainMatch() {
         StringMatcher stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.CONTAIN, true);
-        Assert.assertTrue(stringMatcher.match("1abc1"));
-        Assert.assertTrue(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("1acd1"));
+        Assertions.assertTrue(stringMatcher.match("1abc1"));
+        Assertions.assertTrue(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("1acd1"));
 
         stringMatcher = new StringMatcher("Abc", StringMatcher.MatcherType.CONTAIN, false);
-        Assert.assertTrue(stringMatcher.match("Abc"));
-        Assert.assertTrue(stringMatcher.match("1Abc1"));
-        Assert.assertFalse(stringMatcher.match("1abc1"));
-        Assert.assertFalse(stringMatcher.match("1abcd1"));
+        Assertions.assertTrue(stringMatcher.match("Abc"));
+        Assertions.assertTrue(stringMatcher.match("1Abc1"));
+        Assertions.assertFalse(stringMatcher.match("1abc1"));
+        Assertions.assertFalse(stringMatcher.match("1abcd1"));
     }
 
     @Test
     public void testRegexMatch() {
         StringMatcher stringMatcher = new StringMatcher("A.c", StringMatcher.MatcherType.REGEX, true);
-        Assert.assertTrue(stringMatcher.match("amc"));
-        Assert.assertTrue(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("acd"));
+        Assertions.assertTrue(stringMatcher.match("amc"));
+        Assertions.assertTrue(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("acd"));
 
         stringMatcher = new StringMatcher("A.c", StringMatcher.MatcherType.REGEX, false);
-        Assert.assertTrue(stringMatcher.match("Abc"));
-        Assert.assertTrue(stringMatcher.match("A*c"));
-        Assert.assertFalse(stringMatcher.match("abc"));
-        Assert.assertFalse(stringMatcher.match("1abcd1"));
+        Assertions.assertTrue(stringMatcher.match("Abc"));
+        Assertions.assertTrue(stringMatcher.match("A*c"));
+        Assertions.assertFalse(stringMatcher.match("abc"));
+        Assertions.assertFalse(stringMatcher.match("1abcd1"));
     }
 }

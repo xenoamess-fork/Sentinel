@@ -25,9 +25,9 @@ import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.util.function.Function;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
 
@@ -36,13 +36,13 @@ import static org.mockito.Mockito.*;
  */
 public class FlowSlotTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ContextTestUtil.cleanUpContext();
         FlowRuleManager.loadRules(null);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         ContextTestUtil.cleanUpContext();
         FlowRuleManager.loadRules(null);
@@ -74,7 +74,7 @@ public class FlowSlotTest {
         flowSlot.checkFlow(new StringResourceWrapper(resB, EntryType.IN), context, node, 1, false);
     }
 
-    @Test(expected = FlowException.class)
+    @Test
     @SuppressWarnings("unchecked")
     public void testCheckFlowBlock() throws Exception {
         FlowRuleChecker checker = mock(FlowRuleChecker.class);

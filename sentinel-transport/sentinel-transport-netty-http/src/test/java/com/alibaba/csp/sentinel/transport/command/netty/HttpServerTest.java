@@ -19,13 +19,13 @@ import com.alibaba.csp.sentinel.command.CommandHandler;
 import com.alibaba.csp.sentinel.command.CommandHandlerProvider;
 import com.alibaba.csp.sentinel.command.handler.BasicInfoCommandHandler;
 import com.alibaba.csp.sentinel.command.handler.VersionCommandHandler;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link HttpServer}.
@@ -36,7 +36,7 @@ public class HttpServerTest {
 
     private static HttpServer httpServer;
 
-    @BeforeClass
+    @BeforeEachClass
     public static void beforeClass() {
         // Note: clear handlerMap first, as other test case may init HttpServer.handlerMap
         // if not, run mvn test, the next assertEquals(0, HttpServer.handlerMap.size()) may fail
@@ -49,7 +49,7 @@ public class HttpServerTest {
         assertEquals(0, HttpServer.handlerMap.size());
     }
 
-    @Before
+    @BeforeEach
     public void before() {
         // Clear handlerMap every method call
         HttpServer.handlerMap.clear();

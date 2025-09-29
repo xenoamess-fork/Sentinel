@@ -2,8 +2,8 @@ package com.alibaba.cps.sentinel.metric.exporter;
 
 import com.alibaba.csp.sentinel.metric.exporter.jmx.MBeanRegistry;
 import com.alibaba.csp.sentinel.metric.exporter.jmx.MetricBean;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import javax.management.JMException;
 
@@ -24,11 +24,11 @@ public class MBeanRegistryTest {
         mBeanRegistry.register(metricBean, mBeanName);
         
         MetricBean mb1 = mBeanRegistry.findMBean(mBeanName);
-        Assert.assertEquals(mb1, metricBean);
+        Assertions.assertEquals(mb1, metricBean);
         
         mBeanRegistry.unRegister(metricBean);
     
         MetricBean mb2 = mBeanRegistry.findMBean(mBeanName);
-        Assert.assertNull(mb2);
+        Assertions.assertNull(mb2);
     }
 }

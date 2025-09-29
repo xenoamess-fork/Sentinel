@@ -30,9 +30,9 @@ import com.alibaba.csp.sentinel.adapter.gateway.common.rule.GatewayParamFlowItem
 import com.alibaba.csp.sentinel.adapter.gateway.common.rule.GatewayRuleManager;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.server.RequestPath;
 import org.springframework.http.server.reactive.ServerHttpRequest;
@@ -195,13 +195,13 @@ public class SpringCloudGatewayParamParserTest {
         when(headers.getFirst(key)).thenReturn(value);
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<>());
         GatewayRuleManager.loadRules(new HashSet<>());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         GatewayApiDefinitionManager.loadApiDefinitions(new HashSet<>());
         GatewayRuleManager.loadRules(new HashSet<>());

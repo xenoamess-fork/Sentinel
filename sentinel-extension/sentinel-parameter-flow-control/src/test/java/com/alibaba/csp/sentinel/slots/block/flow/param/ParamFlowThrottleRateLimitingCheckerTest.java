@@ -21,9 +21,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import com.alibaba.csp.sentinel.EntryType;
 import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
@@ -32,7 +32,7 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.statistic.cache.ConcurrentLinkedHashMapWrapper;
 import com.alibaba.csp.sentinel.util.TimeUtil;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author jialiang.linjl
@@ -167,12 +167,12 @@ public class ParamFlowThrottleRateLimitingCheckerTest {
         assertEquals(successCount.get(), threshold);
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         ParameterMetricStorage.getMetricsMap().clear();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         ParameterMetricStorage.getMetricsMap().clear();
     }

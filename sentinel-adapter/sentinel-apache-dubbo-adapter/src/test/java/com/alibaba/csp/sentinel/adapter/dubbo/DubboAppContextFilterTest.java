@@ -21,11 +21,11 @@ import org.apache.dubbo.common.URL;
 import org.apache.dubbo.rpc.Invocation;
 import org.apache.dubbo.rpc.Invoker;
 import org.apache.dubbo.rpc.RpcContext;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -35,12 +35,12 @@ public class DubboAppContextFilterTest extends BaseTest {
 
     private DubboAppContextFilter filter = new DubboAppContextFilter();
 
-    @Before
+    @BeforeEach
     public void setUp() {
         cleanUpAll();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         cleanUpAll();
     }

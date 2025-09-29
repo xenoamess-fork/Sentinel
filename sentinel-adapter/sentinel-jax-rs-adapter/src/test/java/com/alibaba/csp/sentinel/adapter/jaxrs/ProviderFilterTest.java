@@ -35,10 +35,10 @@ import com.alibaba.csp.sentinel.util.StringUtil;
 
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.util.SocketUtils;
@@ -48,7 +48,7 @@ import javax.ws.rs.core.MediaType;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.equalTo;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author sea
@@ -59,7 +59,7 @@ public class ProviderFilterTest {
 
     static ConfigurableApplicationContext ctx;
 
-    @BeforeClass
+    @BeforeEachClass
     public static void startApplication() {
         RestAssured.basePath = "";
         int port = SocketUtils.findAvailableTcpPort();
@@ -68,12 +68,12 @@ public class ProviderFilterTest {
         ctx = springApplication.run("--spring.profiles.active=provider", "--server.port=" + port);
     }
 
-    @AfterClass
+    @AfterEachClass
     public static void shutdown() {
         ctx.close();
     }
 
-    @After
+    @AfterEach
     public void cleanUp() {
         FlowRuleManager.loadRules(null);
         ClusterBuilderSlot.resetClusterNodes();

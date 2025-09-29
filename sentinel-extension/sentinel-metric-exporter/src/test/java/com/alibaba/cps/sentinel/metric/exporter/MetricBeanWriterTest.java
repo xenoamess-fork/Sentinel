@@ -17,8 +17,8 @@
 package com.alibaba.cps.sentinel.metric.exporter;
 
 import com.alibaba.csp.sentinel.metric.exporter.jmx.MetricBeanWriter;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * {@link com.alibaba.csp.sentinel.metric.exporter.jmx.MetricBeanWriter} unit test
@@ -31,30 +31,30 @@ public class MetricBeanWriterTest {
     @Test
     public void testEscapeSpecialCharacter() {
         String character = MetricBeanWriter.escapeSpecialCharacter(null);
-        Assert.assertNull(character);
+        Assertions.assertNull(character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("");
-        Assert.assertEquals("", character);
+        Assertions.assertEquals("", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("sentinel");
-        Assert.assertEquals("sentinel", character);
+        Assertions.assertEquals("sentinel", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("*sentinel");
-        Assert.assertEquals("\"\\*sentinel\"", character);
+        Assertions.assertEquals("\"\\*sentinel\"", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("?sentinel");
-        Assert.assertEquals("\"\\?sentinel\"", character);
+        Assertions.assertEquals("\"\\?sentinel\"", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("\nsentinel");
-        Assert.assertEquals("\"\\nsentinel\"", character);
+        Assertions.assertEquals("\"\\nsentinel\"", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("\"sentinel");
-        Assert.assertEquals("\"\\\"sentinel\"", character);
+        Assertions.assertEquals("\"\\\"sentinel\"", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter("=sentinel");
-        Assert.assertEquals("\"=sentinel\"", character);
+        Assertions.assertEquals("\"=sentinel\"", character);
 
         character = MetricBeanWriter.escapeSpecialCharacter(":sentinel");
-        Assert.assertEquals("\":sentinel\"", character);
+        Assertions.assertEquals("\":sentinel\"", character);
     }
 }

@@ -35,15 +35,15 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 
 import org.apache.dubbo.rpc.*;
 import org.apache.dubbo.rpc.support.RpcUtils;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
 import static com.alibaba.csp.sentinel.slots.block.RuleConstant.DEGRADE_GRADE_EXCEPTION_RATIO;
 import static org.apache.dubbo.rpc.Constants.ASYNC_KEY;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -54,13 +54,13 @@ public class SentinelDubboConsumerFilterTest extends BaseTest {
 
     private final SentinelDubboConsumerFilter consumerFilter = new SentinelDubboConsumerFilter();
 
-    @Before
+    @BeforeEach
     public void setUp() {
         cleanUpAll();
         initFallback();
     }
 
-    @After
+    @AfterEach
     public void destroy() {
         cleanUpAll();
     }

@@ -13,11 +13,11 @@ import com.alibaba.csp.sentinel.slotchain.SlotChainProvider;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -160,8 +160,8 @@ public class CtSphTest {
             Context asyncContext = entry.getAsyncContext();
             assertNotNull(asyncContext);
             assertSame(entry, asyncContext.getCurEntry());
-            assertNotSame("The async entry should not be added to current context",
-                entry, ContextUtil.getContext().getCurEntry());
+            assertNotSame(entry, ContextUtil.getContext().getCurEntry(),
+                "The async entry should not be added to current context");
             assertSame(previousEntry, ContextUtil.getContext().getCurEntry());
         } catch (BlockException ex) {
             fail("Unexpected blocked: " + ex.getClass().getCanonicalName());
@@ -259,13 +259,13 @@ public class CtSphTest {
         ResourceWrapper r1 = new StringResourceWrapper("firstRes", EntryType.IN);
         assertFalse(CtSph.getChainMap().containsKey(r1));
         ProcessorSlot<Object> chainR1 = ctSph.lookProcessChain(r1);
-        assertNotNull("The slot chain for r1 should be created", chainR1);
-        assertSame("Should return the cached slot chain once it has been created", chainR1, ctSph.lookProcessChain(r1));
+        assertNotNull(chainR1, "The slot chain for r1 should be created");
+        assertSame(chainR1, ctSph.lookProcessChain(r1), "Should return the cached slot chain once it has been created");
 
         fillFullResources();
         ResourceWrapper r2 = new StringResourceWrapper("secondRes", EntryType.IN);
         assertFalse(CtSph.getChainMap().containsKey(r2));
-        assertNull("The slot chain for r2 should not be created because amount exceeded", ctSph.lookProcessChain(r2));
+        assertNull(ctSph.lookProcessChain(r2), "The slot chain for r2 should not be created because amount exceeded");
         assertNull(ctSph.lookProcessChain(r2));
     }
 
@@ -349,14 +349,14 @@ public class CtSphTest {
         }
     }
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();
         CtSph.resetChainMap();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         ContextTestUtil.cleanUpContext();
         ContextTestUtil.resetContextMap();

@@ -22,8 +22,8 @@ import com.alibaba.csp.sentinel.metric.extension.MetricExtensionProvider;
 import com.alibaba.csp.sentinel.slotchain.StringResourceWrapper;
 import com.alibaba.csp.sentinel.test.AbstractTimeBasedTest;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import static org.powermock.api.mockito.PowerMockito.mock;
 import static org.powermock.api.mockito.PowerMockito.when;
@@ -58,9 +58,9 @@ public class MetricExitCallbackTest extends AbstractTimeBasedTest {
         when(entry.getCreateTimestamp()).thenReturn(curMillis - deltaMs);
         when(context.getCurEntry()).thenReturn(entry);
         exitCallback.onExit(context, resourceWrapper, count, args);
-        Assert.assertEquals(prevRt + deltaMs, extension.rt);
-        Assert.assertEquals(extension.success, 6 + count);
-        Assert.assertEquals(extension.thread, 10 - 1);
+        Assertions.assertEquals(prevRt + deltaMs, extension.rt);
+        Assertions.assertEquals(extension.success, 6 + count);
+        Assertions.assertEquals(extension.thread, 10 - 1);
     }
     
     /**
@@ -91,8 +91,8 @@ public class MetricExitCallbackTest extends AbstractTimeBasedTest {
         when(entry.getCreateTimestamp()).thenReturn(curMillis - deltaMs);
         when(context.getCurEntry()).thenReturn(entry);
         exitCallback.onExit(context, resourceWrapper, count, args);
-        Assert.assertEquals(prevRt + deltaMs, extension.rt);
-        Assert.assertEquals(extension.complete, 6 + count);
-        Assert.assertEquals(extension.concurrency, 10 - 1);
+        Assertions.assertEquals(prevRt + deltaMs, extension.rt);
+        Assertions.assertEquals(extension.complete, 6 + count);
+        Assertions.assertEquals(extension.concurrency, 10 - 1);
     }
 }

@@ -21,8 +21,8 @@ import org.apache.dubbo.rpc.model.ApplicationModel;
 import org.apache.dubbo.rpc.model.FrameworkModel;
 import org.apache.dubbo.rpc.model.ModuleModel;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
@@ -32,11 +32,11 @@ public class SentinelFilterTest {
         ApplicationModel applicationModel = FrameworkModel.defaultModel().newApplication();
         ModuleModel moduleModel = applicationModel.newModule();
         Set<Filter> filters = moduleModel.getExtensionLoader(Filter.class).getSupportedExtensionInstances();
-        Assert.assertTrue(filters.stream().anyMatch(f -> f instanceof SentinelDubboProviderFilter));
+        Assertions.assertTrue(filters.stream().anyMatch(f -> f instanceof SentinelDubboProviderFilter));
 
         Set<ClusterFilter> clusterFilters = moduleModel.getExtensionLoader(ClusterFilter.class).getSupportedExtensionInstances();
-        Assert.assertTrue(clusterFilters.stream().anyMatch(f -> f instanceof DubboAppContextFilter));
-        Assert.assertTrue(clusterFilters.stream().anyMatch(f -> f instanceof SentinelDubboConsumerFilter));
+        Assertions.assertTrue(clusterFilters.stream().anyMatch(f -> f instanceof DubboAppContextFilter));
+        Assertions.assertTrue(clusterFilters.stream().anyMatch(f -> f instanceof SentinelDubboConsumerFilter));
 
         applicationModel.destroy();
     }

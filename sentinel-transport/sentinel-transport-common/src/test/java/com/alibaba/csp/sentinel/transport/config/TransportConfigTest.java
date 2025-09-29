@@ -20,23 +20,23 @@ import com.alibaba.csp.sentinel.util.StringUtil;
 import com.alibaba.csp.sentinel.transport.endpoint.Endpoint;
 import com.alibaba.csp.sentinel.transport.endpoint.Protocol;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
 public class TransportConfigTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_INTERVAL_MS);
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_CLIENT_IP);
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_INTERVAL_MS);
         SentinelConfig.removeConfig(TransportConfig.HEARTBEAT_CLIENT_IP);

@@ -4,10 +4,10 @@ import com.alibaba.csp.sentinel.context.ContextTestUtil;
 import com.alibaba.csp.sentinel.context.ContextUtil;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases for {@link AuthorityRuleChecker}.
@@ -16,7 +16,7 @@ import static org.junit.Assert.*;
  */
 public class AuthorityRuleCheckerTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         ContextTestUtil.cleanUpContext();
     }

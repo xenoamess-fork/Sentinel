@@ -21,9 +21,9 @@ import com.alibaba.csp.sentinel.node.DefaultNode;
 import com.alibaba.csp.sentinel.node.Node;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import org.hamcrest.CoreMatchers;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -32,7 +32,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import static org.awaitility.Awaitility.await;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Integration test for asynchronous entry, including common scenarios.
@@ -41,7 +41,7 @@ import static org.junit.Assert.fail;
  */
 public class AsyncEntryIntegrationTest {
 
-    @Before
+    @BeforeEach
     public void clearContext() {
         ContextTestUtil.cleanUpContext();
     }
@@ -233,7 +233,7 @@ public class AsyncEntryIntegrationTest {
         return null;
     }
 
-    @After
+    @AfterEach
     public void shutdown() {
         pool.shutdownNow();
         ContextTestUtil.cleanUpContext();

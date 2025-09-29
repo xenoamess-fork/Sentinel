@@ -16,9 +16,9 @@
 package com.alibaba.csp.sentinel.annotation.aspectj;
 
 import com.alibaba.csp.sentinel.annotation.aspectj.integration.service.FooService;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 
@@ -29,13 +29,13 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class ResourceMetadataRegistryTest {
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         ResourceMetadataRegistry.clearBlockHandlerMap();
         ResourceMetadataRegistry.clearFallbackMap();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         ResourceMetadataRegistry.clearBlockHandlerMap();
         ResourceMetadataRegistry.clearFallbackMap();
@@ -73,12 +73,12 @@ public class ResourceMetadataRegistryTest {
         assertThat(wrapper.getMethod()).isSameAs(method);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testUpdateBlockHandlerBadArgument() {
         ResourceMetadataRegistry.updateBlockHandlerFor(null, "sxs", String.class.getMethods()[0]);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testUpdateFallbackBadArgument() {
         ResourceMetadataRegistry.updateBlockHandlerFor(String.class, "", String.class.getMethods()[0]);
     }

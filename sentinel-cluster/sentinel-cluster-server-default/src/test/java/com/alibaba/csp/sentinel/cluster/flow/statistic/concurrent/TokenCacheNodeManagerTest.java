@@ -23,15 +23,15 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.flow.ClusterFlowConfig;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.test.AbstractTimeBasedTest;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class TokenCacheNodeManagerTest extends AbstractTimeBasedTest {
-    @Before
+    @BeforeEach
     public void setUp() {
         FlowRule rule = new FlowRule();
         ClusterFlowConfig config = new ClusterFlowConfig();
@@ -66,13 +66,13 @@ public class TokenCacheNodeManagerTest extends AbstractTimeBasedTest {
 
             }
         }
-        Assert.assertEquals(100, TokenCacheNodeManager.getSize());
+        Assertions.assertEquals(100, TokenCacheNodeManager.getSize());
         for (int i = 0; i < 100; i++) {
             TokenCacheNodeManager.getTokenCacheNode((long) (Math.random() * 100));
         }
         List<Long> keyList = new ArrayList<>(TokenCacheNodeManager.getCacheKeySet());
         for (int i = 0; i < 100; i++) {
-            Assert.assertEquals(i, (long) keyList.get(i));
+            Assertions.assertEquals(i, (long) keyList.get(i));
             TokenCacheNodeManager.removeTokenCacheNode(i);
         }
     }

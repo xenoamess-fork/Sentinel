@@ -15,7 +15,7 @@
  */
 package com.alibaba.csp.sentinel.annotation.cdi.interceptor;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 

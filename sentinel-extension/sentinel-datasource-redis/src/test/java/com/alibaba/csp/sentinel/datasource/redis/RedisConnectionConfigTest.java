@@ -18,8 +18,8 @@ package com.alibaba.csp.sentinel.datasource.redis;
 
 import com.alibaba.csp.sentinel.datasource.redis.config.RedisConnectionConfig;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test cases for {@link RedisConnectionConfig}.
@@ -32,10 +32,10 @@ public class RedisConnectionConfigTest {
     public void testRedisDefaultPropertySuccess() {
         String host = "localhost";
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redis(host).build();
-        Assert.assertEquals(host, redisConnectionConfig.getHost());
-        Assert.assertEquals(RedisConnectionConfig.DEFAULT_REDIS_PORT, redisConnectionConfig.getPort());
-        Assert.assertEquals(RedisConnectionConfig.DEFAULT_TIMEOUT_MILLISECONDS, redisConnectionConfig.getTimeout());
-        Assert.assertFalse(redisConnectionConfig.isSslEnable());
+        Assertions.assertEquals(host, redisConnectionConfig.getHost());
+        Assertions.assertEquals(RedisConnectionConfig.DEFAULT_REDIS_PORT, redisConnectionConfig.getPort());
+        Assertions.assertEquals(RedisConnectionConfig.DEFAULT_TIMEOUT_MILLISECONDS, redisConnectionConfig.getTimeout());
+        Assertions.assertFalse(redisConnectionConfig.isSslEnable());
     }
 
     @Test
@@ -45,7 +45,7 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redis(host)
             .withClientName("clientName")
             .build();
-        Assert.assertEquals(redisConnectionConfig.getClientName(), clientName);
+        Assertions.assertEquals(redisConnectionConfig.getClientName(), clientName);
     }
 
     @Test
@@ -55,7 +55,7 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redis(host)
             .withTimeout(timeout)
             .build();
-        Assert.assertEquals(redisConnectionConfig.getTimeout(), timeout);
+        Assertions.assertEquals(redisConnectionConfig.getTimeout(), timeout);
     }
 
     @Test
@@ -64,9 +64,9 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redisSentinel(host)
             .withPassword("211233")
             .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(1, redisConnectionConfig.getRedisSentinels().size());
-        Assert.assertEquals(RedisConnectionConfig.DEFAULT_SENTINEL_PORT,
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(1, redisConnectionConfig.getRedisSentinels().size());
+        Assertions.assertEquals(RedisConnectionConfig.DEFAULT_SENTINEL_PORT,
             redisConnectionConfig.getRedisSentinels().get(0).getPort());
     }
 
@@ -78,8 +78,8 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redisSentinel(host)
             .withRedisSentinel(host2, port2)
             .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(2, redisConnectionConfig.getRedisSentinels().size());
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(2, redisConnectionConfig.getRedisSentinels().size());
     }
 
     @Test
@@ -92,8 +92,8 @@ public class RedisConnectionConfigTest {
             .withRedisSentinel(host2, port2)
             .withPassword("211233")
             .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(3, redisConnectionConfig.getRedisSentinels().size());
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(3, redisConnectionConfig.getRedisSentinels().size());
     }
 
     @Test
@@ -102,9 +102,9 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redisCluster(host)
                 .withPassword("211233")
                 .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(1, redisConnectionConfig.getRedisClusters().size());
-        Assert.assertEquals(RedisConnectionConfig.DEFAULT_CLUSTER_PORT,
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(1, redisConnectionConfig.getRedisClusters().size());
+        Assertions.assertEquals(RedisConnectionConfig.DEFAULT_CLUSTER_PORT,
                 redisConnectionConfig.getRedisClusters().get(0).getPort());
     }
 
@@ -117,8 +117,8 @@ public class RedisConnectionConfigTest {
         RedisConnectionConfig redisConnectionConfig = RedisConnectionConfig.Builder.redisCluster(host, port1)
                 .withRedisCluster(host2, port2)
                 .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(2, redisConnectionConfig.getRedisClusters().size());
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(2, redisConnectionConfig.getRedisClusters().size());
     }
 
     @Test
@@ -131,8 +131,8 @@ public class RedisConnectionConfigTest {
                 .withRedisCluster(host2, port2)
                 .withPassword("211233")
                 .build();
-        Assert.assertNull(redisConnectionConfig.getHost());
-        Assert.assertEquals(3, redisConnectionConfig.getRedisClusters().size());
+        Assertions.assertNull(redisConnectionConfig.getHost());
+        Assertions.assertEquals(3, redisConnectionConfig.getRedisClusters().size());
     }
 
     @Test
@@ -155,11 +155,11 @@ public class RedisConnectionConfigTest {
                 .withKeyFilePassword(keyFilePassword)
                 .build();
 
-        Assert.assertTrue(redisConnectionConfig.isSslEnable());
-        Assert.assertEquals(redisConnectionConfig.getTrustedCertificatesPath(), trustedCertificatesPath);
-        Assert.assertEquals(redisConnectionConfig.getTrustedCertificatesJksPassword(), trustedCertificatesJksPassword);
-        Assert.assertEquals(redisConnectionConfig.getKeyCertChainFilePath(), keyCertChainFilePath);
-        Assert.assertEquals(redisConnectionConfig.getKeyFilePath(), keyFilePath);
-        Assert.assertEquals(redisConnectionConfig.getKeyFilePassword(), keyFilePassword);
+        Assertions.assertTrue(redisConnectionConfig.isSslEnable());
+        Assertions.assertEquals(redisConnectionConfig.getTrustedCertificatesPath(), trustedCertificatesPath);
+        Assertions.assertEquals(redisConnectionConfig.getTrustedCertificatesJksPassword(), trustedCertificatesJksPassword);
+        Assertions.assertEquals(redisConnectionConfig.getKeyCertChainFilePath(), keyCertChainFilePath);
+        Assertions.assertEquals(redisConnectionConfig.getKeyFilePath(), keyFilePath);
+        Assertions.assertEquals(redisConnectionConfig.getKeyFilePassword(), keyFilePassword);
     }
 }

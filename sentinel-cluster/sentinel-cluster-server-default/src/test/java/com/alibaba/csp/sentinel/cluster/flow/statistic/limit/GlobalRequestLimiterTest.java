@@ -17,12 +17,12 @@ package com.alibaba.csp.sentinel.cluster.flow.statistic.limit;
 
 import com.alibaba.csp.sentinel.cluster.server.config.ClusterServerConfigManager;
 import com.alibaba.csp.sentinel.cluster.test.AbstractTimeBasedTest;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class GlobalRequestLimiterTest extends AbstractTimeBasedTest {
-    @Before
+    @BeforeEach
     public void preTest() {
         ClusterServerConfigManager.setMaxAllowedQps(3);
     }
@@ -31,26 +31,26 @@ public class GlobalRequestLimiterTest extends AbstractTimeBasedTest {
     public void testPass() throws InterruptedException {
         setCurrentMillis(System.currentTimeMillis());
         GlobalRequestLimiter.initIfAbsent("user");
-        Assert.assertNotNull(GlobalRequestLimiter.getRequestLimiter("user"));
-        Assert.assertEquals(3, GlobalRequestLimiter.getMaxAllowedQps("user"), 0.01);
-        Assert.assertTrue(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertTrue(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertTrue(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertFalse(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertEquals(3, GlobalRequestLimiter.getCurrentQps("user"), 0.01);
+        Assertions.assertNotNull(GlobalRequestLimiter.getRequestLimiter("user"));
+        Assertions.assertEquals(3, GlobalRequestLimiter.getMaxAllowedQps("user"), 0.01);
+        Assertions.assertTrue(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertTrue(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertTrue(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertFalse(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertEquals(3, GlobalRequestLimiter.getCurrentQps("user"), 0.01);
 
         // wait a second to refresh the window
         sleep(1000);
-        Assert.assertTrue(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertTrue(GlobalRequestLimiter.tryPass("user"));
-        Assert.assertEquals(2, GlobalRequestLimiter.getCurrentQps("user"), 0.01);
+        Assertions.assertTrue(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertTrue(GlobalRequestLimiter.tryPass("user"));
+        Assertions.assertEquals(2, GlobalRequestLimiter.getCurrentQps("user"), 0.01);
     }
 
     @Test
     public void testChangeMaxAllowedQps() {
         GlobalRequestLimiter.initIfAbsent("foo");
-        Assert.assertEquals(3, GlobalRequestLimiter.getMaxAllowedQps("foo"), 0.01);
+        Assertions.assertEquals(3, GlobalRequestLimiter.getMaxAllowedQps("foo"), 0.01);
         GlobalRequestLimiter.applyMaxQpsChange(10);
-        Assert.assertEquals(10, GlobalRequestLimiter.getMaxAllowedQps("foo"), 0.01);
+        Assertions.assertEquals(10, GlobalRequestLimiter.getMaxAllowedQps("foo"), 0.01);
     }
 }

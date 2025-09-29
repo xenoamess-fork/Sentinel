@@ -23,8 +23,8 @@ import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.Result;
 import com.alibaba.dubbo.rpc.RpcResult;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author Eric Zhao
@@ -36,8 +36,8 @@ public class DubboFallbackRegistryTest {
         // Test for default fallback.
         BlockException ex = new FlowException("xxx");
         Result result = new DefaultDubboFallback().handle(null, null, ex);
-        Assert.assertTrue(result.hasException());
-        Assert.assertEquals(SentinelRpcException.class, result.getException().getClass());
+        Assertions.assertTrue(result.hasException());
+        Assertions.assertEquals(SentinelRpcException.class, result.getException().getClass());
     }
 
     @Test
@@ -51,7 +51,7 @@ public class DubboFallbackRegistryTest {
         });
         Result result = DubboAdapterGlobalConfig.getConsumerFallback()
             .handle(null, null, ex);
-        Assert.assertFalse("The invocation should not fail", result.hasException());
-        Assert.assertEquals("Error: " + ex.getClass().getName(), result.getValue());
+        Assertions.assertFalse("The invocation should not fail", result.hasException());
+        Assertions.assertEquals("Error: " + ex.getClass().getName(), result.getValue());
     }
 }

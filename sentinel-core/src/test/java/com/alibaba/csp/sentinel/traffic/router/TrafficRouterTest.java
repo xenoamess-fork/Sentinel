@@ -40,17 +40,17 @@ import com.alibaba.csp.sentinel.traffic.rule.router.match.RequestMatch;
 import com.alibaba.csp.sentinel.traffic.rule.router.match.StringMatch;
 import com.alibaba.csp.sentinel.traffic.rule.workload.Subset;
 import com.alibaba.csp.sentinel.traffic.rule.workload.VirtualWorkload;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author panxiaojun233
  */
 public class TrafficRouterTest {
 
-	@Before
+	@BeforeEach
 	public void before() {
 		TrafficRoutingRuleGroup trafficRoutingRuleGroup = new TrafficRoutingRuleGroup();
 
@@ -135,7 +135,7 @@ public class TrafficRouterTest {
 		TrafficRouterRuleManager.updateTrafficRouter(trafficRoutingRuleGroup);
 	}
 
-	@After
+	@AfterEach
 	public void after() {
 		TrafficRouterRuleManager.updateTrafficRouter(new TrafficRoutingRuleGroup());
 	}
@@ -183,7 +183,7 @@ public class TrafficRouterTest {
 		context.setHeaders(header);
 		context.setMethodName("hello");
 
-		Assert.assertEquals(trafficRouterFilter.filter(instanceList,context).size(), 1);
+		Assertions.assertEquals(trafficRouterFilter.filter(instanceList,context).size(), 1);
 
 	}
 }

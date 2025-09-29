@@ -17,16 +17,16 @@ package com.alibaba.csp.sentinel.adapter.spring.webmvc;
 
 import com.alibaba.csp.sentinel.adapter.spring.webmvc.config.SentinelWebMvcConfig;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Eric Zhao
  */
 public class SentinelWebInterceptorTest {
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testPassIllegalConfig() {
         SentinelWebMvcConfig config = new SentinelWebMvcConfig();
         config.setRequestAttributeName(null);

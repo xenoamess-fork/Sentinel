@@ -19,9 +19,9 @@ import java.security.KeyPair;
 
 import com.alibaba.csp.sentinel.datasource.xds.constant.type.AsymCryptoType;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * @author lwj

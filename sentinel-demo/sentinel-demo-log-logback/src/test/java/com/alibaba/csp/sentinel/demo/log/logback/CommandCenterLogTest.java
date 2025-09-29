@@ -16,9 +16,9 @@
 package com.alibaba.csp.sentinel.demo.log.logback;
 
 import com.alibaba.csp.sentinel.transport.log.CommandCenterLog;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.contrib.java.lang.system.SystemOutRule;
 
 /**
@@ -39,7 +39,7 @@ public class CommandCenterLogTest {
             log.clearLog();
             CommandCenterLog.info("Count {}", count);
             String str = String.format("INFO  sentinelCommandCenterLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // warn test
@@ -47,7 +47,7 @@ public class CommandCenterLogTest {
             log.clearLog();
             CommandCenterLog.warn("Count {}", count);
             String str = String.format("WARN  sentinelCommandCenterLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // trace test
@@ -55,7 +55,7 @@ public class CommandCenterLogTest {
             log.clearLog();
             CommandCenterLog.trace("Count {}", count);
             String str = String.format("TRACE sentinelCommandCenterLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // debug test
@@ -63,7 +63,7 @@ public class CommandCenterLogTest {
             log.clearLog();
             CommandCenterLog.debug("Count {}", count);
             String str = String.format("DEBUG sentinelCommandCenterLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
 
         // test error
@@ -71,7 +71,7 @@ public class CommandCenterLogTest {
             log.clearLog();
             CommandCenterLog.error("Count {}", count);
             String str = String.format("ERROR sentinelCommandCenterLogger - Count %d" + System.lineSeparator(), count);
-            Assert.assertEquals(str, log.getLog());
+            Assertions.assertEquals(str, log.getLog());
         }
     }
 
@@ -85,31 +85,31 @@ public class CommandCenterLogTest {
         CommandCenterLog.info("Error", e);
         // split the log for test
         String[] logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("INFO  sentinelCommandCenterLogger - Error", logSplit[0]);
+        Assertions.assertEquals("INFO  sentinelCommandCenterLogger - Error", logSplit[0]);
 
         // warn test
         log.clearLog();
         CommandCenterLog.warn("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("WARN  sentinelCommandCenterLogger - Error", logSplit[0]);
+        Assertions.assertEquals("WARN  sentinelCommandCenterLogger - Error", logSplit[0]);
 
         // trace test
         log.clearLog();
         CommandCenterLog.trace("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("TRACE sentinelCommandCenterLogger - Error", logSplit[0]);
+        Assertions.assertEquals("TRACE sentinelCommandCenterLogger - Error", logSplit[0]);
 
         // debug test
         log.clearLog();
         CommandCenterLog.debug("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("DEBUG sentinelCommandCenterLogger - Error", logSplit[0]);
+        Assertions.assertEquals("DEBUG sentinelCommandCenterLogger - Error", logSplit[0]);
 
         // error test
         log.clearLog();
         CommandCenterLog.error("Error", e);
         logSplit = log.getLog().split(System.lineSeparator());
-        Assert.assertEquals("ERROR sentinelCommandCenterLogger - Error", logSplit[0]);
+        Assertions.assertEquals("ERROR sentinelCommandCenterLogger - Error", logSplit[0]);
     }
 
 

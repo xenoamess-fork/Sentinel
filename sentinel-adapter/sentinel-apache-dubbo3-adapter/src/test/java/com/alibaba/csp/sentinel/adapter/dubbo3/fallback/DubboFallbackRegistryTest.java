@@ -24,10 +24,10 @@ import org.apache.dubbo.rpc.AsyncRpcResult;
 import org.apache.dubbo.rpc.Result;
 import org.apache.dubbo.rpc.RpcInvocation;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;
 
@@ -36,12 +36,12 @@ import static org.mockito.Mockito.mock;
  */
 public class DubboFallbackRegistryTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         DubboAdapterGlobalConfig.setConsumerFallback(new DefaultDubboFallback());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         DubboAdapterGlobalConfig.setConsumerFallback(new DefaultDubboFallback());
     }
@@ -51,9 +51,9 @@ public class DubboFallbackRegistryTest {
         // Test for default fallback.
         BlockException ex = new FlowException("xxx");
         Result result = new DefaultDubboFallback().handle(null, mock(RpcInvocation.class), ex);
-        Assert.assertTrue("The result should carry exception", result.hasException());
-        Assert.assertTrue(BlockException.isBlockException(result.getException()));
-        Assert.assertTrue(result.getException().getMessage().contains(ex.getClass().getSimpleName()));
+        Assertions.assertTrue("The result should carry exception", result.hasException());
+        Assertions.assertTrue(BlockException.isBlockException(result.getException()));
+        Assertions.assertTrue(result.getException().getMessage().contains(ex.getClass().getSimpleName()));
     }
 
     @Test
@@ -64,7 +64,7 @@ public class DubboFallbackRegistryTest {
                 .newDefaultAsyncResult("Error: " + e.getClass().getName(), invocation));
         Result result = DubboAdapterGlobalConfig.getConsumerFallback()
             .handle(null, mock(RpcInvocation.class), ex);
-        Assert.assertFalse("The invocation should not fail", result.hasException());
-        Assert.assertEquals("Error: " + ex.getClass().getName(), result.getValue());
+        Assertions.assertFalse("The invocation should not fail", result.hasException());
+        Assertions.assertEquals("Error: " + ex.getClass().getName(), result.getValue());
     }
 }

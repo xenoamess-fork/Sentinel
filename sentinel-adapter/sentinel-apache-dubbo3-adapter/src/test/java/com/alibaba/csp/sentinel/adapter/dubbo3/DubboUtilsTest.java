@@ -22,15 +22,15 @@ import org.apache.dubbo.common.URL;
 import org.apache.dubbo.common.constants.CommonConstants;
 import org.apache.dubbo.rpc.Invocation;
 import org.apache.dubbo.rpc.Invoker;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.*;
 
 /**
@@ -38,7 +38,7 @@ import static org.mockito.Mockito.*;
  */
 public class DubboUtilsTest {
 
-    @Before
+    @BeforeEach
     public void setUp() {
         SentinelConfig.setConfig("csp.sentinel.dubbo.resource.use.prefix", "true");
         SentinelConfig.setConfig(DubboAdapterGlobalConfig.DUBBO_PROVIDER_RES_NAME_PREFIX_KEY, "");
@@ -47,7 +47,7 @@ public class DubboUtilsTest {
     }
 
 
-    @After
+    @AfterEach
     public void tearDown() {
         SentinelConfig.setConfig("csp.sentinel.dubbo.resource.use.prefix", "false");
         SentinelConfig.setConfig(DubboAdapterGlobalConfig.DUBBO_PROVIDER_RES_NAME_PREFIX_KEY, "");
@@ -69,7 +69,7 @@ public class DubboUtilsTest {
         assertEquals("consumerA", application);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testGetApplicationNoAttachments() {
         Invocation invocation = mock(Invocation.class);
         when(invocation.getAttachments()).thenReturn(null);

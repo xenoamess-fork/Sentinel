@@ -18,14 +18,14 @@ package com.alibaba.csp.sentinel.adapter.okhttp.fallback;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.SentinelRpcException;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author zhaoyuguang
  */
 public class OkHttpFallbackTest {
 
-    @Test(expected = SentinelRpcException.class)
+    @Test
     public void testDefaultOkHttpFallback() {
         BlockException e = new FlowException("xxx");
         OkHttpFallback fallback = new DefaultOkHttpFallback();

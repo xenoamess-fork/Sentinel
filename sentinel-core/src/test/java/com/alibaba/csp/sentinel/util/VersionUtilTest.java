@@ -15,10 +15,10 @@
  */
 package com.alibaba.csp.sentinel.util;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class VersionUtilTest {
 
@@ -27,7 +27,7 @@ public class VersionUtilTest {
         String defaultVersion = "1.0";
         String version = VersionUtil.getVersion(defaultVersion);
         // Manifest cannot be load before package.
-        Assert.assertEquals(defaultVersion, version);
+        Assertions.assertEquals(defaultVersion, version);
     }
     
     @Test

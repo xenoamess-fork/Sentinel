@@ -32,10 +32,10 @@ import io.lettuce.core.api.sync.RedisCommands;
 import io.lettuce.core.pubsub.StatefulRedisPubSubConnection;
 import io.lettuce.core.pubsub.api.sync.RedisPubSubCommands;
 import org.hamcrest.Matchers;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
@@ -59,7 +59,7 @@ public class StandaloneRedisDataSourceTest {
     private String ruleKey = "sentinel.rules.flow.ruleKey";
     private String channel = "sentinel.rules.flow.channel";
 
-    @Before
+    @BeforeEach
     public void buildResource() {
         try {
             // Bind to a random port.
@@ -83,7 +83,7 @@ public class StandaloneRedisDataSourceTest {
     @Test
     public void testPubMsgAndReceiveSuccess() {
         List<FlowRule> rules = FlowRuleManager.getRules();
-        Assert.assertEquals(1, rules.size());
+        Assertions.assertEquals(1, rules.size());
         int maxQueueingTimeMs = new Random().nextInt();
         StatefulRedisPubSubConnection<String, String> connection = client.connectPubSub();
         String flowRules =
@@ -107,11 +107,11 @@ public class StandaloneRedisDataSourceTest {
             }, Matchers.hasSize(1));
 
         rules = FlowRuleManager.getRules();
-        Assert.assertEquals(rules.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
+        Assertions.assertEquals(rules.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
         String value = subCommands.get(ruleKey);
         List<FlowRule> flowRulesValuesInRedis = buildFlowConfigParser().convert(value);
-        Assert.assertEquals(flowRulesValuesInRedis.size(), 1);
-        Assert.assertEquals(flowRulesValuesInRedis.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
+        Assertions.assertEquals(flowRulesValuesInRedis.size(), 1);
+        Assertions.assertEquals(flowRulesValuesInRedis.get(0).getMaxQueueingTimeMs(), maxQueueingTimeMs);
     }
 
     @Test
@@ -119,7 +119,7 @@ public class StandaloneRedisDataSourceTest {
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         String value = stringRedisCommands.get(ruleKey);
         List<FlowRule> flowRules = buildFlowConfigParser().convert(value);
-        Assert.assertEquals(flowRules.size(), 1);
+        Assertions.assertEquals(flowRules.size(), 1);
         stringRedisCommands.del(ruleKey);
     }
 
@@ -128,10 +128,10 @@ public class StandaloneRedisDataSourceTest {
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         stringRedisCommands.del(ruleKey);
         String value = stringRedisCommands.get(ruleKey);
-        Assert.assertNull(value);
+        Assertions.assertNull(value);
     }
 
-    @After
+    @AfterEach
     public void clearResource() {
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         stringRedisCommands.del(ruleKey);
@@ -152,6 +152,6 @@ public class StandaloneRedisDataSourceTest {
                 "\"controlBehavior\":0, \"warmUpPeriodSec\":10, \"maxQueueingTimeMs\":500, \"controller\":null}]";
         RedisCommands<String, String> stringRedisCommands = client.connect().sync();
         String ok = stringRedisCommands.set(ruleKey, flowRulesJson);
-        Assert.assertEquals(ok, "OK");
+        Assertions.assertEquals(ok, "OK");
     }
 }
