@@ -62,8 +62,7 @@ public class ParamFlowRuleManagerTest {
             .setCount(2)
             .setParamIdx(1);
         ParamFlowRuleManager.loadRules(Collections.singletonList(ruleB));
-        assertNull("The unused hot param metric should be cleared",
-            ParameterMetricStorage.getParamMetricForResource(resA));
+        assertNull(ParameterMetricStorage.getParamMetricForResource(resA), "The unused hot param metric should be cleared");
     }
 
     @Test

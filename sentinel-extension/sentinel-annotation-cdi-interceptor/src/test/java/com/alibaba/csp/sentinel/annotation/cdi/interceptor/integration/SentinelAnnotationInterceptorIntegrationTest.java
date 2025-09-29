@@ -29,6 +29,11 @@ import javax.enterprise.inject.se.SeContainer;
 import javax.enterprise.inject.se.SeContainerInitializer;
 import java.util.ArrayList;
 import java.util.Collections;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
@@ -42,13 +47,13 @@ public class SentinelAnnotationInterceptorIntegrationTest {
 
     FooService fooService;
 
-    @BeforeEachClass
+    @BeforeAll
     public static void init() {
         SeContainerInitializer containerInit = SeContainerInitializer.newInstance();
         container = containerInit.initialize();
     }
 
-    @AfterEachClass
+    @AfterAll
     public static void shutdown() {
         container.close();
     }

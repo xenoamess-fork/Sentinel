@@ -55,8 +55,8 @@ public class ParamFlowCheckerTest {
         rule.setCount(10);
         rule.setParamIdx(paramIdx);
 
-        assertTrue("The rule will pass if the paramIdx exceeds provided args",
-                ParamFlowChecker.passCheck(resourceWrapper, rule, 1, "abc"));
+        assertTrue(ParamFlowChecker.passCheck(resourceWrapper, rule, 1, "abc"),
+                "The rule will pass if the paramIdx exceeds provided args");
     }
 
     @Test
